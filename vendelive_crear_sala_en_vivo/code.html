@@ -1,0 +1,241 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VendeLive — Crear sala en vivo</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'neon-yellow': '#FFE414',
+            'on-neon-yellow': '#0B0B0E',
+            'live-magenta': '#FF2D55',
+            'on-live-magenta': '#0B0B0E',
+            'dark-surface': '#0B0B0E',
+            'dark-surface-container': '#16161C',
+            'dark-surface-container-high': '#202029',
+            'dark-on-surface': '#FFFFFF',
+            'dark-on-surface-soft': '#E5E7EB',
+            'dark-on-surface-variant': '#9CA3AF',
+            'dark-outline-variant': '#262630',
+          },
+          borderRadius: {
+            'sm': '8px',
+            'DEFAULT': '14px',
+            'md': '14px',
+            'lg': '18px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '12px',
+            'gutter-lg': '16px',
+            'gutter-xl': '24px',
+            'page-margin': '16px',
+          },
+          fontFamily: {
+            'headline': ['"Inter"', 'sans-serif'],
+            'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'label': ['"Inter"', 'sans-serif'],
+          },
+          fontSize: {
+            'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.3px', fontWeight: '700' }],
+            'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+            'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '700' }],
+            'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '700' }],
+            'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+          },
+          transitionDuration: {
+            'state-change': '120ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-dark-surface flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Task Flow Header -->
+    <header class="sticky top-0 z-20 bg-dark-surface px-page-margin pt-gutter-lg pb-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <a href="../home-whatnot/HomeWhatnot.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Cerrar" class="w-9 h-9 rounded-full bg-dark-surface-container text-dark-on-surface inline-flex items-center justify-center transition-colors duration-state-change hover:bg-dark-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-yellow">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">close</span>
+      </a>
+
+      <h1 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">
+        Nueva sala en vivo
+      </h1>
+
+      <a href="../seller-payouts-whatnot/SellerPayoutsWhatnot.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Ganancias y pagos" class="w-9 h-9 rounded-full bg-dark-surface-container text-neon-yellow inline-flex items-center justify-center transition-colors duration-state-change hover:bg-dark-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-yellow">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">payments</span>
+      </a>
+    </header>
+
+    <!-- Main Pre-Live Setup Form -->
+    <main class="flex-1 px-page-margin py-gutter-sm flex flex-col gap-gutter-lg">
+
+      <!-- Camera & Cover Preview -->
+      <section class="relative w-full aspect-video rounded-lg overflow-hidden bg-dark-surface-container border border-dark-outline-variant" aria-label="Vista previa de cámara">
+        <img src="images/image_1.png" alt="Vista previa del anfitrión con sneaker en estudio" class="w-full h-full object-cover object-center">
+        <div class="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-dark-surface/80 to-transparent pointer-events-none"></div>
+        <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-dark-surface/85 to-transparent pointer-events-none"></div>
+
+        <!-- Top Controls: Camera Ready + Flip/Mic -->
+        <div class="absolute inset-x-gutter-md top-gutter-md flex items-center justify-between gap-gutter-sm">
+          <span class="inline-flex items-center gap-gutter-xs rounded-full bg-dark-surface/85 backdrop-blur-sm border border-dark-outline-variant px-gutter-sm py-gutter-xs font-label text-label-sm text-dark-on-surface" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-body-sm text-neon-yellow" aria-hidden="true">videocam</span>
+            Cámara lista
+          </span>
+
+          <div class="flex items-center gap-gutter-xs">
+            <button type="button" aria-label="Cambiar cámara" class="w-8 h-8 rounded-full bg-dark-surface/85 backdrop-blur-sm border border-dark-outline-variant text-dark-on-surface flex items-center justify-center hover:bg-dark-surface-container-high">
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">flip_camera_ios</span>
+            </button>
+            <button type="button" aria-label="Silenciar micrófono" class="w-8 h-8 rounded-full bg-dark-surface/85 backdrop-blur-sm border border-dark-outline-variant text-dark-on-surface flex items-center justify-center hover:bg-dark-surface-container-high">
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">mic</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Bottom Action: Edit Cover -->
+        <div class="absolute right-gutter-md bottom-gutter-md">
+          <button type="button" class="inline-flex items-center gap-gutter-xs rounded-full bg-dark-surface/85 backdrop-blur-sm border border-dark-outline-variant px-gutter-md py-gutter-xs font-label text-label-sm text-dark-on-surface hover:border-neon-yellow">
+            <span class="material-symbols-outlined text-body-sm text-neon-yellow" aria-hidden="true">photo_camera</span>
+            <span data-design-text-token="label-sm">Cambiar portada</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Stream Title Input -->
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-dark-on-surface-soft" data-design-text-token="label-md">
+          Título de la transmisión
+        </span>
+        <input type="text" value="Sneakers &amp; Streetwear sin reserva" placeholder="Ej. Subasta relámpago desde $1" class="w-full min-h-12 rounded bg-dark-surface-container border border-dark-outline-variant px-gutter-lg py-gutter-md font-body text-body-md text-dark-on-surface placeholder:text-dark-on-surface-variant focus:border-neon-yellow focus:ring-2 focus:ring-neon-yellow/25 focus:outline-none transition-colors duration-state-change">
+      </label>
+
+      <!-- Category Chips -->
+      <div class="flex flex-col gap-gutter-sm">
+        <span class="font-label text-label-md text-dark-on-surface-soft" data-design-text-token="label-md">
+          Categoría
+        </span>
+        <div class="flex items-center gap-gutter-sm overflow-x-auto no-scrollbar" role="radiogroup" aria-label="Categoría de sala">
+          <button type="button" aria-checked="true" class="shrink-0 rounded-full bg-neon-yellow text-on-neon-yellow px-gutter-lg py-gutter-sm font-label text-label-md font-bold">
+            <span data-design-text-token="label-md">Sneakers</span>
+          </button>
+          <button type="button" aria-checked="false" class="shrink-0 rounded-full bg-dark-surface-container text-dark-on-surface-soft px-gutter-lg py-gutter-sm font-label text-label-md hover:bg-dark-surface-container-high">
+            <span data-design-text-token="label-md">Joyería</span>
+          </button>
+          <button type="button" aria-checked="false" class="shrink-0 rounded-full bg-dark-surface-container text-dark-on-surface-soft px-gutter-lg py-gutter-sm font-label text-label-md hover:bg-dark-surface-container-high">
+            <span data-design-text-token="label-md">Coleccionables</span>
+          </button>
+          <button type="button" aria-checked="false" class="shrink-0 rounded-full bg-dark-surface-container text-dark-on-surface-soft px-gutter-lg py-gutter-sm font-label text-label-md hover:bg-dark-surface-container-high">
+            <span data-design-text-token="label-md">Moda</span>
+          </button>
+          <button type="button" aria-checked="false" class="shrink-0 rounded-full bg-dark-surface-container text-dark-on-surface-soft px-gutter-lg py-gutter-sm font-label text-label-md hover:bg-dark-surface-container-high">
+            <span data-design-text-token="label-md">Tech</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Sale Format Selector -->
+      <div class="flex flex-col gap-gutter-sm">
+        <span class="font-label text-label-md text-dark-on-surface-soft" data-design-text-token="label-md">
+          Formato de venta
+        </span>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button type="button" class="rounded bg-neon-yellow/10 border border-neon-yellow p-gutter-md flex flex-col items-start gap-gutter-xs text-left">
+            <div class="flex items-center gap-gutter-xs text-neon-yellow">
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">gavel</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Subasta rápida</span>
+            </div>
+            <span class="font-body text-body-sm text-dark-on-surface-soft" data-design-text-token="body-sm">15s por lote • Puja en vivo</span>
+          </button>
+
+          <button type="button" class="rounded bg-dark-surface-container border border-dark-outline-variant p-gutter-md flex flex-col items-start gap-gutter-xs text-left hover:bg-dark-surface-container-high">
+            <div class="flex items-center gap-gutter-xs text-dark-on-surface">
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">sell</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Precio fijo</span>
+            </div>
+            <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Compra directa inmediata</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Pinned Lots Queue -->
+      <section class="flex flex-col gap-gutter-sm" aria-label="Lotes en cola">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span class="font-label text-label-md text-dark-on-surface-soft" data-design-text-token="label-md">
+            Lotes en cola (2)
+          </span>
+          <a href="../add-lot-whatnot/AddLotWhatnot.html" class="font-label text-label-sm text-neon-yellow hover:underline" data-design-text-token="label-sm">
+            + Agregar lote
+          </a>
+        </div>
+
+        <div class="rounded bg-dark-surface-container border border-dark-outline-variant divide-y divide-dark-outline-variant">
+          <div class="p-gutter-md flex items-center gap-gutter-md">
+            <img src="images/image_2.png" alt="Nike Dunk Low Off-White" class="w-11 h-11 rounded-sm object-cover shrink-0 border border-dark-outline-variant">
+            <div class="min-w-0 flex-1 flex flex-col">
+              <span class="font-label text-label-md text-dark-on-surface truncate" data-design-text-token="label-md">Nike Dunk Low Off-White</span>
+              <span class="font-body text-body-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">Inicio $1.000 • 15s</span>
+            </div>
+            <span class="material-symbols-outlined text-headline-md text-dark-on-surface-variant shrink-0" aria-hidden="true">drag_indicator</span>
+          </div>
+
+          <div class="p-gutter-md flex items-center gap-gutter-md">
+            <img src="images/image_3.png" alt="Cámara Polaroid SX-70" class="w-11 h-11 rounded-sm object-cover shrink-0 border border-dark-outline-variant">
+            <div class="min-w-0 flex-1 flex flex-col">
+              <span class="font-label text-label-md text-dark-on-surface truncate" data-design-text-token="label-md">Cámara Polaroid SX-70</span>
+              <span class="font-body text-body-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">Inicio $5.000 • 30s</span>
+            </div>
+            <span class="material-symbols-outlined text-headline-md text-dark-on-surface-variant shrink-0" aria-hidden="true">drag_indicator</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Go-Live Action -->
+    <footer class="px-page-margin pt-gutter-sm pb-gutter-xl flex flex-col gap-gutter-sm">
+      <a href="../host-live-whatnot/HostLiveWhatnot.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full min-h-[52px] inline-flex items-center justify-center gap-gutter-sm rounded-full bg-neon-yellow text-on-neon-yellow px-gutter-xl py-gutter-md font-label text-label-lg font-bold transition-opacity duration-state-change hover:opacity-95 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-yellow focus-visible:ring-offset-2 focus-visible:ring-offset-dark-surface">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">sensors</span>
+        <span data-design-text-token="label-lg">Iniciar transmisión ahora</span>
+      </a>
+
+      <button type="button" class="font-label text-label-md text-dark-on-surface-soft hover:text-dark-on-surface transition-colors duration-state-change py-gutter-xs text-center" data-design-text-token="label-md">
+        Programar para después
+      </button>
+    </footer>
+
+  </div>
+
+
+</body></html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VendeLive — Acceso con correo</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'neon-yellow': '#FFE414',
+            'on-neon-yellow': '#0B0B0E',
+            'live-magenta': '#FF2D55',
+            'on-live-magenta': '#0B0B0E',
+            'dark-surface': '#0B0B0E',
+            'dark-surface-container': '#16161C',
+            'dark-surface-container-high': '#202029',
+            'dark-on-surface': '#FFFFFF',
+            'dark-on-surface-soft': '#D1D5DB',
+            'dark-on-surface-variant': '#9CA3AF',
+            'dark-outline-variant': '#262630',
+          },
+          borderRadius: {
+            'sm': '8px',
+            'DEFAULT': '14px',
+            'md': '14px',
+            'lg': '18px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '12px',
+            'gutter-lg': '16px',
+            'gutter-xl': '24px',
+            'page-margin': '24px',
+          },
+          fontFamily: {
+            'display': ['"Inter"', 'sans-serif'],
+            'headline': ['"Inter"', 'sans-serif'],
+            'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'label': ['"Inter"', 'sans-serif'],
+          },
+          fontSize: {
+            'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+            'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.3px', fontWeight: '700' }],
+            'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+            'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+            'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+            'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '700' }],
+          },
+          transitionDuration: {
+            'state-change': '120ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <main class="min-h-[884px] w-full max-w-md mx-auto bg-dark-surface px-page-margin py-gutter-xl flex flex-col justify-between gap-gutter-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Back Navigation & Branding -->
+    <div class="flex flex-col gap-gutter-xl">
+      <header class="flex items-center justify-between gap-gutter-sm">
+        <a href="../login-whatnot-immersive/LoginWhatnotImmersive.html" aria-label="Volver al inicio de sesión" class="w-10 h-10 rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface inline-flex items-center justify-center hover:bg-dark-surface-container-high transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_back</span>
+        </a>
+
+        <div class="flex items-center gap-gutter-xs">
+          <span class="font-display text-headline-md text-dark-on-surface" data-design-text-token="headline-md">
+            Vende<span class="text-neon-yellow">Live</span>
+          </span>
+          <span class="w-2 h-2 rounded-full bg-live-magenta shrink-0" aria-hidden="true"></span>
+        </div>
+
+        <div class="w-10 h-10 shrink-0" aria-hidden="true"></div>
+      </header>
+
+      <!-- Title & Subtitle -->
+      <div class="flex flex-col gap-gutter-sm">
+        <h1 class="font-display text-display-lg-mobile text-dark-on-surface text-balance" data-design-text-token="display-lg-mobile">
+          Ingresa con tu correo o teléfono
+        </h1>
+        <p class="font-body text-body-md text-dark-on-surface-soft text-pretty" data-design-text-token="body-md">
+          Te enviaremos un código rápido de un solo uso para entrar a las salas en vivo.
+        </p>
+      </div>
+
+      <!-- Segmented Method Toggle -->
+      <div class="grid grid-cols-2 gap-gutter-xs rounded-full bg-dark-surface-container border border-dark-outline-variant p-1" role="tablist">
+        <button type="button" role="tab" aria-selected="true" class="rounded-full bg-neon-yellow text-on-neon-yellow py-gutter-sm font-label text-label-md">
+          <span data-design-text-token="label-md">Correo</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" class="rounded-full text-dark-on-surface-soft py-gutter-sm font-label text-label-md hover:text-dark-on-surface">
+          <span data-design-text-token="label-md">Teléfono</span>
+        </button>
+      </div>
+
+      <!-- Email Form -->
+      <form class="flex flex-col gap-gutter-lg" onsubmit="event.preventDefault();">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-dark-on-surface-soft" data-design-text-token="label-md">Correo electrónico</span>
+          <input type="email" autocomplete="email" placeholder="camila@vendelive.com" class="w-full min-h-12 rounded bg-dark-surface-container border border-dark-outline-variant px-gutter-lg py-gutter-md font-body text-body-md text-dark-on-surface placeholder:text-dark-on-surface-variant focus:border-neon-yellow focus:ring-2 focus:ring-neon-yellow/25 focus:outline-none">
+        </label>
+
+        <a href="../home-whatnot/HomeWhatnot.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full min-h-[52px] inline-flex items-center justify-center gap-gutter-sm rounded-full bg-neon-yellow text-on-neon-yellow px-gutter-xl py-gutter-md font-label text-label-lg font-bold transition-opacity duration-state-change hover:opacity-95">
+          <span data-design-text-token="label-lg">Entrar ahora</span>
+        </a>
+      </form>
+    </div>
+
+    <!-- Footer Trust & Guest Option -->
+    <footer class="flex flex-col items-center gap-gutter-md">
+      <a href="../home-whatnot/HomeWhatnot.html" class="font-body text-body-md text-dark-on-surface-soft hover:text-neon-yellow underline underline-offset-4" data-design-text-token="body-md">
+        Explorar salas sin cuenta
+      </a>
+      <div class="inline-flex items-center gap-gutter-xs text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">lock</span>
+        <span class="font-body text-body-sm" data-design-text-token="body-sm">Acceso seguro • Sin contraseñas</span>
+      </div>
+    </footer>
+
+  </main>
+
+
+</body></html>

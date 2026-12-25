@@ -1,0 +1,237 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VendeLive — Catálogo de lotes</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'neon-yellow': '#FFE414',
+            'on-neon-yellow': '#0B0B0E',
+            'live-magenta': '#FF2D55',
+            'on-live-magenta': '#0B0B0E',
+            'dark-surface': '#0B0B0E',
+            'dark-surface-container': '#16161C',
+            'dark-surface-container-high': '#202029',
+            'dark-on-surface': '#FFFFFF',
+            'dark-on-surface-soft': '#E5E7EB',
+            'dark-on-surface-variant': '#9CA3AF',
+            'dark-outline-variant': '#262630',
+          },
+          borderRadius: {
+            'sm': '8px',
+            'DEFAULT': '14px',
+            'md': '14px',
+            'lg': '18px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '12px',
+            'gutter-lg': '16px',
+            'gutter-xl': '24px',
+            'page-margin': '16px',
+          },
+          fontFamily: {
+            'display': ['"Inter"', 'sans-serif'],
+            'headline': ['"Inter"', 'sans-serif'],
+            'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'label': ['"Inter"', 'sans-serif'],
+          },
+          fontSize: {
+            'headline-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.3px', fontWeight: '700' }],
+            'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+            'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '700' }],
+            'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '700' }],
+            'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+          },
+          transitionDuration: {
+            'state-change': '120ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <main class="relative min-h-[884px] w-full max-w-md mx-auto bg-dark-surface overflow-hidden flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Dimmed Live Room Background -->
+    <img src="images/image_1.png" alt="Transmisión en vivo de SneakerVault en segundo plano" class="absolute inset-0 w-full h-full object-cover object-center opacity-35">
+    <div class="absolute inset-0 bg-dark-surface/70 pointer-events-none"></div>
+
+    <!-- Top Context Bar -->
+    <header class="relative z-10 px-page-margin pt-gutter-lg flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm rounded-full bg-dark-surface/85 border border-dark-outline-variant p-gutter-xs pr-gutter-md">
+        <img src="images/image_2.png" alt="Avatar de SneakerVault" class="w-7 h-7 rounded-full object-cover shrink-0">
+        <span class="font-label text-label-sm text-dark-on-surface" data-design-text-token="label-sm">SneakerVault</span>
+      </div>
+
+      <span class="inline-flex items-center gap-gutter-xs rounded-full bg-live-magenta text-on-live-magenta px-gutter-sm py-gutter-xs font-label text-label-sm" data-design-text-token="label-sm">
+        <span class="w-1.5 h-1.5 rounded-full bg-dark-on-surface shrink-0" aria-hidden="true"></span>
+        EN VIVO
+      </span>
+    </header>
+
+    <!-- Bottom Catalog Sheet -->
+    <section class="relative z-10 w-full rounded-t-lg bg-dark-surface-container border-t border-dark-outline-variant px-page-margin pt-gutter-md pb-gutter-xl flex flex-col gap-gutter-lg" aria-label="Catálogo de lotes de la sala">
+      <!-- Drag Handle -->
+      <div class="w-10 h-1 rounded-full bg-dark-outline-variant mx-auto" aria-hidden="true"></div>
+
+      <!-- Sheet Header -->
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <h1 data-component-id="typography-headline" data-component-type="typography" data-component-variant="headline" data-design-text-token="headline-lg" class="font-display text-headline-lg text-dark-on-surface">
+            Catálogo de lotes
+          </h1>
+          <span class="rounded-full bg-dark-surface-container-high border border-dark-outline-variant px-gutter-sm py-gutter-xs font-label text-label-sm text-neon-yellow tabular-nums" data-design-text-token="label-sm">
+            8
+          </span>
+        </div>
+
+        <a href="../live-room-whatnot/LiveRoomWhatnot.html" aria-label="Cerrar catálogo" class="w-8 h-8 rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface-soft flex items-center justify-center transition-colors duration-state-change hover:text-dark-on-surface">
+          <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">close</span>
+        </a>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="flex items-center gap-gutter-sm overflow-x-auto no-scrollbar" role="tablist" aria-label="Filtrar lotes de la sala">
+        <button type="button" role="tab" aria-selected="true" class="shrink-0 rounded-full bg-neon-yellow text-on-neon-yellow px-gutter-lg py-gutter-sm font-label text-label-md">
+          <span data-design-text-token="label-md">En cola (6)</span>
+        </button>
+
+        <a href="../room-buy-now-whatnot/RoomBuyNowWhatnot.html" role="tab" aria-selected="false" class="shrink-0 rounded-full bg-dark-surface-container-high text-dark-on-surface-soft px-gutter-lg py-gutter-sm font-label text-label-md hover:text-dark-on-surface">
+          <span data-design-text-token="label-md">Compra directa (3)</span>
+        </a>
+
+        <a href="../room-sold-whatnot/RoomSoldWhatnot.html" role="tab" aria-selected="false" class="shrink-0 rounded-full bg-dark-surface-container-high text-dark-on-surface-soft px-gutter-lg py-gutter-sm font-label text-label-md hover:text-dark-on-surface">
+          <span data-design-text-token="label-md">Vendidos (2)</span>
+        </a>
+      </div>
+
+      <!-- Active Lot Now -->
+      <div class="flex flex-col gap-gutter-sm">
+        <span class="font-label text-label-sm text-neon-yellow" data-design-text-token="label-sm">
+          EN SUBASTA AHORA
+        </span>
+
+        <div data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded bg-dark-surface-container-high border border-neon-yellow/60 p-gutter-md flex items-center gap-gutter-md">
+          <a href="../lot-detail-whatnot/LotDetailWhatnot.html" class="min-w-0 flex-1 flex items-center gap-gutter-md hover:opacity-90 transition-opacity duration-state-change">
+            <img src="images/image_3.png" alt="Nike Dunk Low Off-White" class="w-16 h-16 rounded-sm object-cover shrink-0 border border-dark-outline-variant">
+            <div class="min-w-0 flex-1 flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="font-label text-label-sm text-neon-yellow tabular-nums" data-design-text-token="label-sm">Lote #08</span>
+                <span class="text-dark-on-surface-variant" aria-hidden="true">•</span>
+                <span class="rounded-full bg-live-magenta px-2 py-0.5 font-label text-label-sm text-on-live-magenta tabular-nums" data-design-text-token="label-sm">00:14</span>
+              </div>
+              <h2 class="font-headline text-label-md text-dark-on-surface truncate" data-design-text-token="label-md">
+                Nike Dunk Low Off-White
+              </h2>
+              <span class="font-body text-body-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">
+                Puja actual $45.000 • Talla 27.5
+              </span>
+            </div>
+          </a>
+
+          <a href="../live-room-whatnot/LiveRoomWhatnot.html" class="shrink-0 rounded-full bg-neon-yellow text-on-neon-yellow px-gutter-md py-gutter-sm font-label text-label-sm hover:opacity-95 transition-opacity duration-state-change" data-design-text-token="label-sm">
+            Pujar
+          </a>
+        </div>
+      </div>
+
+      <!-- Upcoming Queue List -->
+      <div class="flex flex-col gap-gutter-sm">
+        <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">
+          PRÓXIMOS EN COLA
+        </span>
+
+        <div class="rounded bg-dark-surface border border-dark-outline-variant divide-y divide-dark-outline-variant">
+          <!-- Lot #09 -->
+          <div class="p-gutter-md flex items-center gap-gutter-md">
+            <img src="images/image_4.png" alt="Cámara Polaroid SX-70 Vintage" class="w-12 h-12 rounded-sm object-cover shrink-0 border border-dark-outline-variant">
+            <div class="min-w-0 flex-1 flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-dark-on-surface truncate" data-design-text-token="label-md">
+                Lote #09 • Polaroid SX-70 Vintage
+              </span>
+              <span class="font-body text-body-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">
+                Inicio $5.000 • 30s sin reserva
+              </span>
+            </div>
+            <button type="button" aria-label="Recordar Lote 09" class="w-9 h-9 rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-neon-yellow flex items-center justify-center shrink-0 hover:border-neon-yellow">
+              <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">notifications_active</span>
+            </button>
+          </div>
+
+          <!-- Lot #10 -->
+          <div class="p-gutter-md flex items-center gap-gutter-md">
+            <img src="images/image_5.png" alt="Audífonos Studio Pro Wireless" class="w-12 h-12 rounded-sm object-cover shrink-0 border border-dark-outline-variant">
+            <div class="min-w-0 flex-1 flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-dark-on-surface truncate" data-design-text-token="label-md">
+                Lote #10 • Audífonos Studio Pro
+              </span>
+              <span class="font-body text-body-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">
+                Inicio $2.500 • Nuevo sellado
+              </span>
+            </div>
+            <button type="button" aria-label="Recordar Lote 10" class="w-9 h-9 rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface-soft flex items-center justify-center shrink-0 hover:border-neon-yellow hover:text-neon-yellow">
+              <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">notifications</span>
+            </button>
+          </div>
+
+          <!-- Lot #11 (Direct Buy) -->
+          <div class="p-gutter-md flex items-center gap-gutter-md">
+            <img src="images/image_6.png" alt="Bolso de piel caramelo" class="w-12 h-12 rounded-sm object-cover shrink-0 border border-dark-outline-variant">
+            <div class="min-w-0 flex-1 flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-dark-on-surface truncate" data-design-text-token="label-md">
+                Bolso de piel caramelo
+              </span>
+              <span class="font-body text-body-sm text-neon-yellow tabular-nums" data-design-text-token="body-sm">
+                Compra directa • $18.500
+              </span>
+            </div>
+            <a href="../win-checkout-whatnot/WinCheckoutWhatnot.html" class="shrink-0 rounded-full bg-dark-surface-container-high border border-dark-outline-variant px-gutter-md py-gutter-xs font-label text-label-sm text-dark-on-surface hover:border-neon-yellow" data-design-text-token="label-sm">
+              Comprar
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Back to Live CTA -->
+      <a href="../live-room-whatnot/LiveRoomWhatnot.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full min-h-[52px] inline-flex items-center justify-center gap-gutter-sm rounded-full bg-neon-yellow text-on-neon-yellow px-gutter-xl py-gutter-md font-label text-label-lg transition-opacity duration-state-change hover:opacity-95 active:scale-[0.99]">
+        <span data-design-text-token="label-lg">Volver a la sala en vivo</span>
+      </a>
+
+    </section>
+
+  </main>
+
+
+</body></html>
