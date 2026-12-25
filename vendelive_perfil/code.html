@@ -1,0 +1,272 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VendeLive — Perfil</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'neon-yellow': '#FFE414',
+            'on-neon-yellow': '#0B0B0E',
+            'live-magenta': '#FF2D55',
+            'on-live-magenta': '#0B0B0E',
+            'dark-surface': '#0B0B0E',
+            'dark-surface-container': '#16161C',
+            'dark-surface-container-high': '#202029',
+            'dark-on-surface': '#FFFFFF',
+            'dark-on-surface-soft': '#E5E7EB',
+            'dark-on-surface-variant': '#9CA3AF',
+            'dark-outline-variant': '#262630',
+          },
+          borderRadius: {
+            'sm': '8px',
+            'DEFAULT': '14px',
+            'md': '14px',
+            'lg': '18px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '12px',
+            'gutter-lg': '16px',
+            'gutter-xl': '24px',
+            'page-margin': '16px',
+          },
+          fontFamily: {
+            'headline': ['"Inter"', 'sans-serif'],
+            'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'label': ['"Inter"', 'sans-serif'],
+          },
+          fontSize: {
+            'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.3px', fontWeight: '700' }],
+            'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '700' }],
+            'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '700' }],
+            'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+          },
+          transitionDuration: {
+            'state-change': '120ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-dark-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Compact Top Header (Identical Shell to HomeWhatnot) -->
+    <header class="sticky top-0 z-20 bg-dark-surface px-page-margin pt-gutter-lg pb-gutter-sm flex items-center justify-between">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-8 h-8 rounded-full bg-neon-yellow flex items-center justify-center text-on-neon-yellow">
+          <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bolt</span>
+        </div>
+        <span class="font-headline text-headline-md text-dark-on-surface tracking-tight" data-design-text-token="headline-md">
+          Vende<span class="text-neon-yellow">Live</span>
+        </span>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../explore-whatnot/ExploreWhatnot.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Buscar" class="w-9 h-9 rounded-full bg-dark-surface-container text-dark-on-surface inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-yellow">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">search</span>
+        </a>
+
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notificaciones" class="relative w-9 h-9 rounded-full bg-dark-surface-container text-dark-on-surface inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-yellow">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">notifications</span>
+          <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-neon-yellow" aria-hidden="true"></span>
+        </button>
+
+        <a href="../profile-whatnot/ProfileWhatnot.html" aria-label="Tu perfil" class="w-9 h-9 rounded-full overflow-hidden border border-neon-yellow shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-yellow">
+          <img src="images/image_1.png" alt="Avatar de usuario" class="w-full h-full object-cover">
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Profile Content -->
+    <main class="flex-1 px-page-margin pt-gutter-sm pb-24 flex flex-col gap-gutter-lg">
+
+      <!-- User Identity Hero -->
+      <section class="flex items-center justify-between gap-gutter-md" aria-label="Información de usuario">
+        <div class="min-w-0 flex items-center gap-gutter-md">
+          <img src="images/image_1.png" alt="Camila Mendoza" class="w-16 h-16 rounded-full object-cover border-2 border-neon-yellow shrink-0">
+          <div class="min-w-0 flex flex-col gap-gutter-xs">
+            <h1 class="font-headline text-headline-md text-dark-on-surface truncate" data-design-text-token="headline-md">
+              Camila Mendoza
+            </h1>
+            <div class="flex items-center gap-gutter-xs">
+              <span class="font-body text-body-sm text-dark-on-surface-variant truncate" data-design-text-token="body-sm">@camilamx</span>
+              <span class="material-symbols-outlined text-body-sm text-neon-yellow shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="shrink-0 rounded-full bg-dark-surface-container border border-dark-outline-variant px-gutter-md py-gutter-sm font-label text-label-sm text-dark-on-surface transition-colors duration-state-change hover:bg-dark-surface-container-high">
+          <span data-design-text-token="label-sm">Editar</span>
+        </button>
+      </section>
+
+      <!-- 3-Column Metrics Strip -->
+      <section class="grid grid-cols-3 gap-gutter-sm" aria-label="Estadísticas de actividad">
+        <div class="rounded bg-dark-surface-container border border-dark-outline-variant p-gutter-md flex flex-col items-center gap-gutter-xs">
+          <span class="font-headline text-headline-md text-neon-yellow tabular-nums" data-design-text-token="headline-md">12</span>
+          <span class="font-body text-body-sm text-dark-on-surface-variant text-center" data-design-text-token="body-sm">Ganadas</span>
+        </div>
+
+        <div class="rounded bg-dark-surface-container border border-dark-outline-variant p-gutter-md flex flex-col items-center gap-gutter-xs">
+          <span class="font-headline text-headline-md text-dark-on-surface tabular-nums" data-design-text-token="headline-md">4.9</span>
+          <span class="font-body text-body-sm text-dark-on-surface-variant text-center" data-design-text-token="body-sm">Reputación</span>
+        </div>
+
+        <div class="rounded bg-dark-surface-container border border-dark-outline-variant p-gutter-md flex flex-col items-center gap-gutter-xs">
+          <span class="font-headline text-headline-md text-dark-on-surface tabular-nums" data-design-text-token="headline-md">18</span>
+          <span class="font-body text-body-sm text-dark-on-surface-variant text-center" data-design-text-token="body-sm">Siguiendo</span>
+        </div>
+      </section>
+
+      <!-- Seller Mode CTA Card -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded bg-dark-surface-container border border-neon-yellow/40 p-gutter-lg flex items-center justify-between gap-gutter-md" aria-label="Vender en VendeLive">
+        <div class="min-w-0 flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-label-md text-dark-on-surface" data-design-text-token="label-md">
+            ¿Quieres vender en vivo?
+          </h2>
+          <p class="font-body text-body-sm text-dark-on-surface-soft" data-design-text-token="body-sm">
+            Abre tu sala y subasta en minutos
+          </p>
+        </div>
+
+        <a href="../create-stream-whatnot/CreateStreamWhatnot.html" class="shrink-0 rounded-full bg-neon-yellow text-on-neon-yellow px-gutter-lg py-gutter-sm font-label text-label-md font-bold transition-opacity duration-state-change hover:opacity-95">
+          <span data-design-text-token="label-md">Empezar</span>
+        </a>
+      </section>
+
+      <!-- Account Settings & Preferences -->
+      <section class="rounded bg-dark-surface-container border border-dark-outline-variant divide-y divide-dark-outline-variant" aria-label="Configuración de cuenta">
+        <a href="../payment-addresses-whatnot/PaymentAddressesWhatnot.html#pagos" class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md hover:bg-dark-surface-container-high transition-colors duration-state-change">
+          <div class="min-w-0 flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-headline-md text-neon-yellow shrink-0" aria-hidden="true">credit_card</span>
+            <div class="min-w-0 flex flex-col">
+              <span class="font-label text-label-md text-dark-on-surface" data-design-text-token="label-md">Métodos de pago</span>
+              <span class="font-body text-body-sm text-dark-on-surface-variant truncate" data-design-text-token="body-sm">Visa •••• 4821</span>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-headline-md text-dark-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+        </a>
+
+        <a href="../payment-addresses-whatnot/PaymentAddressesWhatnot.html#direcciones" class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md hover:bg-dark-surface-container-high transition-colors duration-state-change">
+          <div class="min-w-0 flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-headline-md text-dark-on-surface-soft shrink-0" aria-hidden="true">local_shipping</span>
+            <div class="min-w-0 flex flex-col">
+              <span class="font-label text-label-md text-dark-on-surface" data-design-text-token="label-md">Direcciones de envío</span>
+              <span class="font-body text-body-sm text-dark-on-surface-variant truncate" data-design-text-token="body-sm">Av. Reforma 245, CDMX</span>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-headline-md text-dark-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+        </a>
+
+        <a href="../saved-streams-whatnot/SavedStreamsWhatnot.html" class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md hover:bg-dark-surface-container-high transition-colors duration-state-change">
+          <div class="min-w-0 flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-headline-md text-dark-on-surface-soft shrink-0" aria-hidden="true">bookmark</span>
+            <div class="min-w-0 flex flex-col">
+              <span class="font-label text-label-md text-dark-on-surface" data-design-text-token="label-md">Salas guardadas</span>
+              <span class="font-body text-body-sm text-dark-on-surface-variant truncate" data-design-text-token="body-sm">4 recordatorios activos</span>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-headline-md text-dark-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+        </a>
+
+        <a href="../notifications-whatnot/NotificationsWhatnot.html" class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md hover:bg-dark-surface-container-high transition-colors duration-state-change">
+          <div class="min-w-0 flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-headline-md text-dark-on-surface-soft shrink-0" aria-hidden="true">notifications_active</span>
+            <div class="min-w-0 flex flex-col">
+              <span class="font-label text-label-md text-dark-on-surface" data-design-text-token="label-md">Alertas de subasta</span>
+              <span class="font-body text-body-sm text-dark-on-surface-variant truncate" data-design-text-token="body-sm">Últimos segundos y pujas</span>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-headline-md text-dark-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+        </a>
+
+        <a href="../buyer-protection-whatnot/BuyerProtectionWhatnot.html" class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md hover:bg-dark-surface-container-high transition-colors duration-state-change">
+          <div class="min-w-0 flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-headline-md text-dark-on-surface-soft shrink-0" aria-hidden="true">verified_user</span>
+            <div class="min-w-0 flex flex-col">
+              <span class="font-label text-label-md text-dark-on-surface" data-design-text-token="label-md">Protección al comprador</span>
+              <span class="font-body text-body-sm text-dark-on-surface-variant truncate" data-design-text-token="body-sm">Soporte y devoluciones</span>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-headline-md text-dark-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+        </a>
+      </section>
+
+      <!-- Discrete Sign Out -->
+      <div class="flex justify-center">
+        <a href="../login-whatnot-immersive/LoginWhatnotImmersive.html" class="font-label text-label-md text-dark-on-surface-variant hover:text-live-magenta transition-colors duration-state-change py-gutter-sm px-gutter-lg" data-design-text-token="label-md">
+          Cerrar sesión
+        </a>
+      </div>
+
+    </main>
+
+    <!-- Fixed 5-Option Bottom Navigation Bar (Identical Shell to HomeWhatnot, Perfil Active) -->
+    <nav aria-label="Navegación principal" class="fixed bottom-0 inset-x-0 z-30 bg-dark-surface border-t border-dark-outline-variant">
+      <div class="max-w-md mx-auto px-gutter-sm py-gutter-sm grid grid-cols-5 items-center">
+        <!-- 1. Inicio -->
+        <a href="../home-whatnot/HomeWhatnot.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-yellow rounded-sm">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Inicio</span>
+        </a>
+
+        <!-- 2. Explorar -->
+        <a href="../explore-whatnot/ExploreWhatnot.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-yellow rounded-sm">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">explore</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Explorar</span>
+        </a>
+
+        <!-- 3. Botón central grande y llamativo (+) para Transmitir -->
+        <div class="flex flex-col items-center justify-center">
+          <a href="../create-stream-whatnot/CreateStreamWhatnot.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Transmitir" class="w-12 h-12 rounded-full bg-neon-yellow text-on-neon-yellow inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:opacity-95 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-yellow focus-visible:ring-offset-2 focus-visible:ring-offset-dark-surface">
+            <span class="material-symbols-outlined text-headline-md font-bold" aria-hidden="true">add</span>
+          </a>
+        </div>
+
+        <!-- 4. Pedidos -->
+        <a href="../orders-whatnot/OrdersWhatnot.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-yellow rounded-sm">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">shopping_bag</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Pedidos</span>
+        </a>
+
+        <!-- 5. Perfil (Activo en amarillo #FFE414) -->
+        <a href="../profile-whatnot/ProfileWhatnot.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-neon-yellow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-yellow rounded-sm">
+          <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">person</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Perfil</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+
+</body></html>

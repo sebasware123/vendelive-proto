@@ -1,0 +1,214 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VendeLive — Perfil de vendedor</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'neon-yellow': '#FFE414',
+            'on-neon-yellow': '#0B0B0E',
+            'live-magenta': '#FF2D55',
+            'on-live-magenta': '#0B0B0E',
+            'dark-surface': '#0B0B0E',
+            'dark-surface-container': '#16161C',
+            'dark-surface-container-high': '#202029',
+            'dark-on-surface': '#FFFFFF',
+            'dark-on-surface-soft': '#E5E7EB',
+            'dark-on-surface-variant': '#9CA3AF',
+            'dark-outline-variant': '#262630',
+          },
+          borderRadius: {
+            'sm': '8px',
+            'DEFAULT': '14px',
+            'md': '14px',
+            'lg': '18px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '12px',
+            'gutter-lg': '16px',
+            'gutter-xl': '24px',
+            'page-margin': '16px',
+          },
+          fontFamily: {
+            'display': ['"Inter"', 'sans-serif'],
+            'headline': ['"Inter"', 'sans-serif'],
+            'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'label': ['"Inter"', 'sans-serif'],
+          },
+          fontSize: {
+            'headline-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.3px', fontWeight: '700' }],
+            'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+            'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '700' }],
+            'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '700' }],
+            'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+          },
+          transitionDuration: {
+            'state-change': '120ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <main class="relative min-h-[884px] w-full max-w-md mx-auto bg-dark-surface overflow-hidden flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Dimmed Live Room Background -->
+    <img src="images/image_1.png" alt="Transmisión en vivo de SneakerVault en segundo plano" class="absolute inset-0 w-full h-full object-cover object-center opacity-35">
+    <div class="absolute inset-0 bg-dark-surface/70 pointer-events-none"></div>
+
+    <!-- Top Context Bar -->
+    <header class="relative z-10 px-page-margin pt-gutter-lg flex items-center justify-between gap-gutter-sm">
+      <a href="../live-room-whatnot/LiveRoomWhatnot.html" class="inline-flex items-center gap-gutter-xs rounded-full bg-dark-surface/85 border border-dark-outline-variant px-gutter-md py-gutter-xs font-label text-label-sm text-dark-on-surface-soft hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_back</span>
+        <span data-design-text-token="label-sm">Sala en vivo</span>
+      </a>
+
+      <span class="inline-flex items-center gap-gutter-xs rounded-full bg-live-magenta text-on-live-magenta px-gutter-sm py-gutter-xs font-label text-label-sm" data-design-text-token="label-sm">
+        <span class="w-1.5 h-1.5 rounded-full bg-dark-on-surface shrink-0" aria-hidden="true"></span>
+        EN VIVO
+      </span>
+    </header>
+
+    <!-- Bottom Seller Profile Sheet -->
+    <section class="relative z-10 w-full rounded-t-lg bg-dark-surface-container border-t border-dark-outline-variant px-page-margin pt-gutter-md pb-gutter-xl flex flex-col gap-gutter-lg" aria-label="Perfil del vendedor SneakerVault">
+      <!-- Drag Handle -->
+      <div class="w-10 h-1 rounded-full bg-dark-outline-variant mx-auto" aria-hidden="true"></div>
+
+      <!-- Seller Header -->
+      <div class="flex items-start justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <img src="images/image_2.png" alt="Avatar de SneakerVault" class="w-16 h-16 rounded-full object-cover shrink-0 border-2 border-neon-yellow">
+          <div class="min-w-0 flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-xs">
+              <h1 data-component-id="typography-headline" data-component-type="typography" data-component-variant="headline" data-design-text-token="headline-lg" class="font-display text-headline-lg text-dark-on-surface truncate">
+                SneakerVault
+              </h1>
+              <span class="material-symbols-outlined text-neon-yellow text-headline-lg shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+            </div>
+            <span class="font-body text-body-sm text-dark-on-surface-variant truncate" data-design-text-token="body-sm">
+              @sneakervault • Envío nacional 24 h
+            </span>
+          </div>
+        </div>
+
+        <a href="../live-room-whatnot/LiveRoomWhatnot.html" aria-label="Cerrar perfil de vendedor" class="w-8 h-8 rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface-soft flex items-center justify-center shrink-0 transition-colors duration-state-change hover:text-dark-on-surface">
+          <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">close</span>
+        </a>
+      </div>
+
+      <!-- Bio -->
+      <p class="font-body text-body-md text-dark-on-surface-soft" data-design-text-token="body-md">
+        Especialistas en sneakers limitados, streetwear y piezas autenticadas en vivo. Envío combinado en todas tus compras de hoy.
+      </p>
+
+      <!-- Trust & Stats Strip -->
+      <div class="grid grid-cols-3 divide-x divide-dark-outline-variant rounded bg-dark-surface border border-dark-outline-variant py-gutter-md">
+        <div class="flex flex-col items-center gap-gutter-xs px-gutter-sm">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="font-label text-label-lg text-dark-on-surface tabular-nums" data-design-text-token="label-lg">4.9</span>
+            <span class="material-symbols-outlined text-neon-yellow text-label-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+          </div>
+          <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">482 reseñas</span>
+        </div>
+
+        <div class="flex flex-col items-center gap-gutter-xs px-gutter-sm">
+          <span class="font-label text-label-lg text-dark-on-surface tabular-nums" data-design-text-token="label-lg">1.4k</span>
+          <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Vendidos</span>
+        </div>
+
+        <div class="flex flex-col items-center gap-gutter-xs px-gutter-sm">
+          <span class="font-label text-label-lg text-neon-yellow tabular-nums" data-design-text-token="label-lg">99%</span>
+          <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">A tiempo</span>
+        </div>
+      </div>
+
+      <!-- Follow & Message Actions -->
+      <div class="flex items-center gap-gutter-sm">
+        <button type="button" class="flex-1 min-h-[48px] inline-flex items-center justify-center gap-gutter-sm rounded-full bg-neon-yellow text-on-neon-yellow px-gutter-lg py-gutter-sm font-label text-label-lg transition-opacity duration-state-change hover:opacity-95">
+          <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">person_add</span>
+          <span data-design-text-token="label-lg">Seguir vendedor</span>
+        </button>
+
+        <a href="../seller-chat-whatnot/SellerChatWhatnot.html" aria-label="Enviar mensaje al vendedor" class="min-h-[48px] inline-flex items-center justify-center gap-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface px-gutter-lg py-gutter-sm font-label text-label-md transition-colors duration-state-change hover:border-neon-yellow">
+          <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">chat_bubble_outline</span>
+          <span data-design-text-token="label-md">Mensaje</span>
+        </a>
+      </div>
+
+      <!-- Room Catalog & Next Live -->
+      <div class="flex flex-col gap-gutter-sm">
+        <a href="../room-catalog-whatnot/RoomCatalogWhatnot.html" class="rounded bg-dark-surface border border-dark-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md hover:border-neon-yellow transition-colors duration-state-change">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <span class="w-10 h-10 rounded-full bg-dark-surface-container-high text-neon-yellow flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">shopping_bag</span>
+            </span>
+            <div class="min-w-0 flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-dark-on-surface truncate" data-design-text-token="label-md">
+                Catálogo de esta sala (8 lotes)
+              </span>
+              <span class="font-body text-body-sm text-dark-on-surface-variant truncate" data-design-text-token="body-sm">
+                Subastas en cola y compra directa
+              </span>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-dark-on-surface-soft text-headline-lg shrink-0" aria-hidden="true">chevron_right</span>
+        </a>
+
+        <div class="rounded bg-dark-surface border border-dark-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <span class="w-10 h-10 rounded-full bg-dark-surface-container-high text-dark-on-surface-soft flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">event</span>
+            </span>
+            <div class="min-w-0 flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-dark-on-surface truncate" data-design-text-token="label-md">
+                Próximo live • Viernes 20:00 h
+              </span>
+              <span class="font-body text-body-sm text-dark-on-surface-variant truncate" data-design-text-token="body-sm">
+                Drop Jordan &amp; Dunk Low sin reserva
+              </span>
+            </div>
+          </div>
+          <button type="button" aria-label="Recordar próximo live" class="w-9 h-9 rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-neon-yellow flex items-center justify-center shrink-0 hover:border-neon-yellow">
+            <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">notifications</span>
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+
+</body></html>
