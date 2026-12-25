@@ -1,0 +1,166 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VendeLive — Iniciar sesión (Inmersivo)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'neon-yellow': '#FFE414',
+            'on-neon-yellow': '#0B0B0E',
+            'live-magenta': '#FF2D55',
+            'on-live-magenta': '#0B0B0E',
+            'dark-surface': '#0B0B0E',
+            'dark-surface-container': '#16161C',
+            'dark-surface-container-high': '#202029',
+            'dark-on-surface': '#FFFFFF',
+            'dark-on-surface-soft': '#D1D5DB',
+            'dark-on-surface-variant': '#9CA3AF',
+            'dark-outline-variant': '#262630',
+          },
+          borderRadius: {
+            'sm': '8px',
+            'DEFAULT': '14px',
+            'md': '14px',
+            'lg': '18px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '12px',
+            'gutter-lg': '16px',
+            'gutter-xl': '24px',
+            'section': '32px',
+            'page-margin': '24px',
+          },
+          fontFamily: {
+            'display': ['"Inter"', 'sans-serif'],
+            'headline': ['"Inter"', 'sans-serif'],
+            'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'label': ['"Inter"', 'sans-serif'],
+          },
+          fontSize: {
+            'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.7px', fontWeight: '800' }],
+            'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+            'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+            'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+            'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+            'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '700' }],
+          },
+          transitionDuration: {
+            'state-change': '120ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <main class="relative min-h-[884px] w-full max-w-md mx-auto bg-dark-surface overflow-hidden flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Full-Bleed Cinematic Live Shopping Background -->
+    <img src="images/image_1.png" alt="Vendedora en transmisión en vivo mostrando sneakers frente a luces de estudio" class="absolute inset-0 w-full h-full object-cover object-center">
+
+    <!-- Subtle Top Scrim & Deep Bottom 45% Gradient Scrim -->
+    <div class="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-dark-surface/75 via-dark-surface/35 to-transparent pointer-events-none"></div>
+    <div class="absolute inset-x-0 bottom-0 h-[52%] bg-gradient-to-t from-dark-surface via-dark-surface/95 to-transparent pointer-events-none"></div>
+
+    <!-- Top Minimalist Brand & Glass Live Badge -->
+    <header class="relative z-10 px-page-margin pt-gutter-xl flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <span data-component-id="typography-headline" data-component-type="typography" data-component-variant="headline" data-design-text-token="headline-lg" class="font-display text-headline-lg tracking-tight text-dark-on-surface">
+          Vende<span class="text-neon-yellow">Live</span>
+        </span>
+        <span class="w-2 h-2 rounded-full bg-live-magenta shrink-0" aria-label="Transmisión en curso"></span>
+      </div>
+
+      <span class="inline-flex items-center gap-gutter-xs rounded-full bg-dark-surface/55 backdrop-blur-md border border-dark-on-surface/20 px-gutter-md py-gutter-xs font-label text-label-sm text-dark-on-surface" data-design-text-token="label-sm">
+        <span class="w-1.5 h-1.5 rounded-full bg-live-magenta shrink-0" aria-hidden="true"></span>
+        EN VIVO • 142 salas
+      </span>
+    </header>
+
+    <!-- Lower Half Overlaid on Gradient -->
+    <section class="relative z-10 px-page-margin pb-gutter-xl flex flex-col gap-gutter-lg" aria-label="Bienvenida y acceso">
+
+      <!-- Floating Translucent Bid Toast + Editorial Headline -->
+      <div class="flex flex-col gap-gutter-md">
+        <div class="inline-flex items-center gap-gutter-xs self-start rounded-full bg-dark-surface/65 backdrop-blur-md border border-dark-on-surface/20 px-gutter-md py-gutter-xs">
+          <span class="material-symbols-outlined text-body-md text-neon-yellow shrink-0" aria-hidden="true">gavel</span>
+          <span class="font-label text-label-sm text-dark-on-surface tabular-nums" data-design-text-token="label-sm">@carlos pujó $45.000</span>
+        </div>
+
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-dark-on-surface text-balance">
+          Compra, puja y gana en vivo.
+        </h1>
+      </div>
+
+      <!-- Glass & Neon Yellow Pill Auth Actions -->
+      <div class="flex flex-col gap-gutter-md">
+        <!-- Primary Pill: Continuar con Google -->
+        <a href="../home-whatnot/HomeWhatnot.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full min-h-[52px] inline-flex items-center justify-center gap-gutter-md rounded-full bg-neon-yellow text-on-neon-yellow px-gutter-xl py-gutter-md font-label text-label-lg font-bold transition-opacity duration-state-change ease-state-change hover:opacity-95 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-yellow focus-visible:ring-offset-2 focus-visible:ring-offset-dark-surface">
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#0B0B0E" d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81z"></path>
+          </svg>
+          <span data-design-text-token="label-lg">Continuar con Google</span>
+        </a>
+
+        <!-- Secondary Dark Glass Pill: Continuar con Apple -->
+        <a href="../home-whatnot/HomeWhatnot.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" style="background-color: rgba(255, 255, 255, 0.12);" class="w-full min-h-[52px] inline-flex items-center justify-center gap-gutter-md rounded-full backdrop-blur-md border border-dark-on-surface/20 text-dark-on-surface px-gutter-xl py-gutter-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-dark-on-surface/40 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-on-surface focus-visible:ring-offset-2 focus-visible:ring-offset-dark-surface">
+          <svg class="w-5 h-5 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"></path>
+          </svg>
+          <span data-design-text-token="label-lg">Continuar con Apple</span>
+        </a>
+      </div>
+
+      <!-- Minimalist Text Links -->
+      <div class="flex items-center justify-center gap-gutter-md flex-wrap">
+        <a href="../login-email-whatnot/LoginEmailWhatnot.html" class="font-label text-label-md text-dark-on-surface hover:text-neon-yellow transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">
+          Usar correo o teléfono
+        </a>
+        <span class="text-dark-on-surface-variant" aria-hidden="true">•</span>
+        <a href="../home-whatnot/HomeWhatnot.html" class="font-body text-body-md text-dark-on-surface-soft hover:text-neon-yellow transition-colors duration-state-change ease-state-change" data-design-text-token="body-md">
+          Explorar sin cuenta
+        </a>
+      </div>
+
+      <!-- Discrete Legal Footer -->
+      <footer class="text-center">
+        <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">
+          Al continuar aceptas Términos y Privacidad
+        </p>
+      </footer>
+
+    </section>
+
+  </main>
+
+
+</body></html>

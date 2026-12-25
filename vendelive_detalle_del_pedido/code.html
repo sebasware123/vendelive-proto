@@ -1,0 +1,243 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VendeLive — Detalle del pedido</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'neon-yellow': '#FFE414',
+            'on-neon-yellow': '#0B0B0E',
+            'live-magenta': '#FF2D55',
+            'on-live-magenta': '#0B0B0E',
+            'dark-surface': '#0B0B0E',
+            'dark-surface-container': '#16161C',
+            'dark-surface-container-high': '#202029',
+            'dark-on-surface': '#FFFFFF',
+            'dark-on-surface-soft': '#E5E7EB',
+            'dark-on-surface-variant': '#9CA3AF',
+            'dark-outline-variant': '#262630',
+          },
+          borderRadius: {
+            'sm': '8px',
+            'DEFAULT': '14px',
+            'md': '14px',
+            'lg': '18px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '12px',
+            'gutter-lg': '16px',
+            'gutter-xl': '24px',
+            'page-margin': '16px',
+          },
+          fontFamily: {
+            'display': ['"Inter"', 'sans-serif'],
+            'headline': ['"Inter"', 'sans-serif'],
+            'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'label': ['"Inter"', 'sans-serif'],
+          },
+          fontSize: {
+            'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.3px', fontWeight: '700' }],
+            'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+            'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '700' }],
+            'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '700' }],
+            'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+          },
+          transitionDuration: {
+            'state-change': '120ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-dark-surface flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-20 bg-dark-surface px-page-margin pt-gutter-lg pb-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <a href="../orders-whatnot/OrdersWhatnot.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Volver a mis pedidos" class="w-9 h-9 rounded-full bg-dark-surface-container text-dark-on-surface inline-flex items-center justify-center transition-colors duration-state-change hover:bg-dark-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-yellow">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_back</span>
+      </a>
+
+      <h1 class="font-headline text-headline-md text-dark-on-surface tabular-nums" data-design-text-token="headline-md">
+        Pedido #VL-8492
+      </h1>
+
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Ayuda con este pedido" class="w-9 h-9 rounded-full bg-dark-surface-container text-dark-on-surface inline-flex items-center justify-center transition-colors duration-state-change hover:bg-dark-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-yellow">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">support_agent</span>
+      </button>
+    </header>
+
+    <!-- Main Order Detail & Tracking Content -->
+    <main class="flex-1 px-page-margin py-gutter-sm flex flex-col gap-gutter-lg">
+
+      <!-- Shipment Status & Timeline Card -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded bg-dark-surface-container border border-neon-yellow/50 p-gutter-lg flex flex-col gap-gutter-md" aria-label="Estado del envío">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span class="inline-flex items-center gap-gutter-xs rounded-full bg-neon-yellow/15 border border-neon-yellow/40 px-gutter-sm py-gutter-xs font-label text-label-sm text-neon-yellow" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">package_2</span>
+            Preparando envío
+          </span>
+          <span class="font-label text-label-sm text-dark-on-surface-soft tabular-nums" data-design-text-token="label-sm">
+            Llega 28 dic
+          </span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <p class="font-headline text-label-lg text-dark-on-surface" data-design-text-token="label-lg">
+            El vendedor está empacando tu lote
+          </p>
+          <p class="font-body text-body-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">
+            VendeLive Express • Guía VL-904821MX
+          </p>
+        </div>
+
+        <!-- 4-Step Tracking Timeline -->
+        <ol class="flex flex-col gap-gutter-md pt-gutter-xs">
+          <li class="flex items-start gap-gutter-md">
+            <span class="w-6 h-6 rounded-full bg-neon-yellow text-on-neon-yellow flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">check</span>
+            </span>
+            <div class="min-w-0 flex-1 flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-md text-dark-on-surface" data-design-text-token="label-md">Pago confirmado</span>
+              <span class="font-body text-body-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">Hoy, 14:32</span>
+            </div>
+          </li>
+
+          <li class="flex items-start gap-gutter-md">
+            <span class="w-6 h-6 rounded-full bg-neon-yellow/20 border-2 border-neon-yellow text-neon-yellow flex items-center justify-center shrink-0">
+              <span class="w-2 h-2 rounded-full bg-neon-yellow" aria-hidden="true"></span>
+            </span>
+            <div class="min-w-0 flex-1 flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-md text-neon-yellow" data-design-text-token="label-md">Preparando paquete</span>
+              <span class="font-body text-body-sm text-neon-yellow" data-design-text-token="body-sm">En curso</span>
+            </div>
+          </li>
+
+          <li class="flex items-start gap-gutter-md">
+            <span class="w-6 h-6 rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface-variant flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">local_shipping</span>
+            </span>
+            <div class="min-w-0 flex-1 flex items-center justify-between gap-gutter-sm">
+              <span class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">En camino</span>
+              <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Pendiente</span>
+            </div>
+          </li>
+
+          <li class="flex items-start gap-gutter-md">
+            <span class="w-6 h-6 rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface-variant flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">home</span>
+            </span>
+            <div class="min-w-0 flex-1 flex items-center justify-between gap-gutter-sm">
+              <span class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Entregado</span>
+              <span class="font-body text-body-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">Est. 28 dic</span>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Won Article & Seller Card -->
+      <section class="rounded bg-dark-surface-container border border-dark-outline-variant divide-y divide-dark-outline-variant" aria-label="Artículo y vendedor">
+        <div class="p-gutter-md flex items-center gap-gutter-md">
+          <img src="images/image_1.png" alt="Nike Dunk Low Off-White" class="w-16 h-16 rounded-sm object-cover shrink-0 bg-dark-surface border border-dark-outline-variant">
+          <div class="min-w-0 flex-1 flex flex-col gap-gutter-xs">
+            <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">
+              Lote #08 • Talla 27.5 MX
+            </span>
+            <h2 class="font-headline text-label-md text-dark-on-surface truncate" data-design-text-token="label-md">
+              Nike Dunk Low Off-White
+            </h2>
+            <span class="font-body text-body-sm text-dark-on-surface-soft" data-design-text-token="body-sm">
+              Nuevo en caja • Verificado
+            </span>
+          </div>
+          <span class="shrink-0 font-label text-label-lg text-neon-yellow tabular-nums" data-design-text-token="label-lg">
+            $46.000
+          </span>
+        </div>
+
+        <div class="px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-md">
+          <div class="min-w-0 flex items-center gap-gutter-sm">
+            <img src="images/image_2.png" alt="SneakerVault" class="w-8 h-8 rounded-full object-cover shrink-0 border border-dark-outline-variant">
+            <div class="min-w-0 flex items-center gap-gutter-xs">
+              <span class="font-label text-label-md text-dark-on-surface truncate" data-design-text-token="label-md">SneakerVault</span>
+              <span class="material-symbols-outlined text-body-sm text-neon-yellow shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+            </div>
+          </div>
+
+          <a href="../live-room-whatnot/LiveRoomWhatnot.html" class="shrink-0 rounded-full bg-dark-surface-container-high border border-dark-outline-variant px-gutter-md py-gutter-xs font-label text-label-sm text-dark-on-surface hover:border-neon-yellow transition-colors duration-state-change" data-design-text-token="label-sm">
+            Ver sala
+          </a>
+        </div>
+      </section>
+
+      <!-- Delivery Address & Payment Breakdown -->
+      <section class="rounded bg-dark-surface-container border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md" aria-label="Dirección y recibo de pago">
+        <div class="flex items-start gap-gutter-md">
+          <span class="material-symbols-outlined text-headline-md text-dark-on-surface-soft shrink-0" aria-hidden="true">location_on</span>
+          <div class="min-w-0 flex flex-col">
+            <span class="font-label text-label-md text-dark-on-surface" data-design-text-token="label-md">Av. Reforma 245, Depto 4B</span>
+            <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Ciudad de México • Camila Mendoza</span>
+          </div>
+        </div>
+
+        <div class="h-px bg-dark-outline-variant" aria-hidden="true"></div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between font-body text-body-sm text-dark-on-surface-variant">
+            <span data-design-text-token="body-sm">Puja ganadora</span>
+            <span class="tabular-nums text-dark-on-surface-soft" data-design-text-token="body-sm">$46.000</span>
+          </div>
+          <div class="flex items-center justify-between font-body text-body-sm text-dark-on-surface-variant">
+            <span data-design-text-token="body-sm">Envío asegurado y protección</span>
+            <span class="tabular-nums text-dark-on-surface-soft" data-design-text-token="body-sm">$180</span>
+          </div>
+          <div class="flex items-center justify-between font-body text-body-sm text-dark-on-surface-variant">
+            <span data-design-text-token="body-sm">Pagado con Visa •••• 4821</span>
+            <span class="font-label text-label-lg text-neon-yellow tabular-nums" data-design-text-token="label-lg">$46.180</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Action -->
+    <footer class="px-page-margin pt-gutter-sm pb-gutter-xl flex flex-col gap-gutter-sm">
+      <a href="../orders-whatnot/OrdersWhatnot.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full min-h-[52px] inline-flex items-center justify-center gap-gutter-sm rounded-full bg-neon-yellow text-on-neon-yellow px-gutter-xl py-gutter-md font-label text-label-lg font-bold transition-opacity duration-state-change hover:opacity-95 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-yellow focus-visible:ring-offset-2 focus-visible:ring-offset-dark-surface">
+        <span data-design-text-token="label-lg">Volver a mis pedidos</span>
+      </a>
+    </footer>
+
+  </div>
+
+
+</body></html>

@@ -1,0 +1,298 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VendeLive — Explorar</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'neon-yellow': '#FFE414',
+            'on-neon-yellow': '#0B0B0E',
+            'live-magenta': '#FF2D55',
+            'on-live-magenta': '#0B0B0E',
+            'dark-surface': '#0B0B0E',
+            'dark-surface-container': '#16161C',
+            'dark-surface-container-high': '#202029',
+            'dark-on-surface': '#FFFFFF',
+            'dark-on-surface-soft': '#E5E7EB',
+            'dark-on-surface-variant': '#9CA3AF',
+            'dark-outline-variant': '#262630',
+          },
+          borderRadius: {
+            'sm': '8px',
+            'DEFAULT': '14px',
+            'md': '14px',
+            'lg': '18px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '12px',
+            'gutter-lg': '16px',
+            'gutter-xl': '24px',
+            'page-margin': '16px',
+          },
+          fontFamily: {
+            'headline': ['"Inter"', 'sans-serif'],
+            'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'label': ['"Inter"', 'sans-serif'],
+          },
+          fontSize: {
+            'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.3px', fontWeight: '700' }],
+            'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '700' }],
+            'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '700' }],
+            'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+          },
+          transitionDuration: {
+            'state-change': '120ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-dark-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Compact Top Header (Identical Shell to HomeWhatnot) -->
+    <header class="sticky top-0 z-20 bg-dark-surface px-page-margin pt-gutter-lg pb-gutter-sm flex items-center justify-between">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-8 h-8 rounded-full bg-neon-yellow flex items-center justify-center text-on-neon-yellow">
+          <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bolt</span>
+        </div>
+        <span class="font-headline text-headline-md text-dark-on-surface tracking-tight" data-design-text-token="headline-md">
+          Vende<span class="text-neon-yellow">Live</span>
+        </span>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Buscar" class="w-9 h-9 rounded-full bg-dark-surface-container text-dark-on-surface inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-yellow">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">search</span>
+        </button>
+
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notificaciones" class="relative w-9 h-9 rounded-full bg-dark-surface-container text-dark-on-surface inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-yellow">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">notifications</span>
+          <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-neon-yellow" aria-hidden="true"></span>
+        </button>
+
+        <a href="../profile-whatnot/ProfileWhatnot.html" aria-label="Tu perfil" class="w-9 h-9 rounded-full overflow-hidden border border-dark-outline-variant shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-yellow">
+          <img src="images/image_1.png" alt="Avatar de usuario" class="w-full h-full object-cover">
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Explore Content -->
+    <main class="flex-1 px-page-margin pt-gutter-sm pb-24 flex flex-col gap-gutter-lg">
+
+      <!-- Search Input -->
+      <div class="relative flex items-center">
+        <span class="material-symbols-outlined text-headline-md text-dark-on-surface-variant absolute left-gutter-md pointer-events-none" aria-hidden="true">search</span>
+        <input type="search" aria-label="Buscar salas, productos o vendedores" placeholder="Buscar salas, sneakers, joyería..." class="w-full min-h-12 rounded-full bg-dark-surface-container border border-dark-outline-variant pl-11 pr-gutter-lg py-gutter-sm font-body text-body-md text-dark-on-surface placeholder:text-dark-on-surface-variant focus:border-neon-yellow focus:ring-2 focus:ring-neon-yellow/25 focus:outline-none transition-colors duration-state-change">
+      </div>
+
+      <!-- Trending Categories -->
+      <section class="flex flex-col gap-gutter-sm" aria-label="Categorías populares">
+        <h1 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">
+          Explorar categorías
+        </h1>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <a href="../home-whatnot/HomeWhatnot.html" class="rounded bg-dark-surface-container border border-dark-outline-variant p-gutter-md flex items-center gap-gutter-md hover:border-neon-yellow/60 transition-colors duration-state-change">
+            <div class="w-10 h-10 rounded-full bg-neon-yellow/15 text-neon-yellow flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">steps</span>
+            </div>
+            <div class="min-w-0 flex flex-col">
+              <span class="font-label text-label-md text-dark-on-surface truncate" data-design-text-token="label-md">Sneakers</span>
+              <span class="font-body text-body-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">18 en vivo</span>
+            </div>
+          </a>
+
+          <a href="../home-whatnot/HomeWhatnot.html" class="rounded bg-dark-surface-container border border-dark-outline-variant p-gutter-md flex items-center gap-gutter-md hover:border-neon-yellow/60 transition-colors duration-state-change">
+            <div class="w-10 h-10 rounded-full bg-dark-surface-container-high text-neon-yellow flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">diamond</span>
+            </div>
+            <div class="min-w-0 flex flex-col">
+              <span class="font-label text-label-md text-dark-on-surface truncate" data-design-text-token="label-md">Joyería</span>
+              <span class="font-body text-body-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">24 en vivo</span>
+            </div>
+          </a>
+
+          <a href="../home-whatnot/HomeWhatnot.html" class="rounded bg-dark-surface-container border border-dark-outline-variant p-gutter-md flex items-center gap-gutter-md hover:border-neon-yellow/60 transition-colors duration-state-change">
+            <div class="w-10 h-10 rounded-full bg-dark-surface-container-high text-neon-yellow flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">photo_camera</span>
+            </div>
+            <div class="min-w-0 flex flex-col">
+              <span class="font-label text-label-md text-dark-on-surface truncate" data-design-text-token="label-md">Coleccionables</span>
+              <span class="font-body text-body-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">31 en vivo</span>
+            </div>
+          </a>
+
+          <a href="../home-whatnot/HomeWhatnot.html" class="rounded bg-dark-surface-container border border-dark-outline-variant p-gutter-md flex items-center gap-gutter-md hover:border-neon-yellow/60 transition-colors duration-state-change">
+            <div class="w-10 h-10 rounded-full bg-dark-surface-container-high text-neon-yellow flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">checkroom</span>
+            </div>
+            <div class="min-w-0 flex flex-col">
+              <span class="font-label text-label-md text-dark-on-surface truncate" data-design-text-token="label-md">Moda y Lujo</span>
+              <span class="font-body text-body-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">15 en vivo</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Upcoming Scheduled Auctions -->
+      <section class="flex flex-col gap-gutter-sm" aria-label="Próximas subastas">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-headline text-label-md text-dark-on-surface" data-design-text-token="label-md">
+            Próximas subastas
+          </h2>
+          <a href="#agenda" class="font-label text-label-sm text-neon-yellow hover:underline" data-design-text-token="label-sm">
+            Ver agenda
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <!-- Scheduled 1 -->
+          <div class="rounded bg-dark-surface-container border border-dark-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+            <div class="min-w-0 flex items-center gap-gutter-md">
+              <img src="images/image_2.png" alt="Jordan &amp; Dunk Sin Reserva" class="w-14 h-14 rounded-sm object-cover shrink-0 border border-dark-outline-variant">
+              <div class="min-w-0 flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-neon-yellow tabular-nums" data-design-text-token="label-sm">Hoy • 20:00</span>
+                <span class="font-label text-label-md text-dark-on-surface truncate" data-design-text-token="label-md">Jordan &amp; Dunk Sin Reserva</span>
+                <span class="font-body text-body-sm text-dark-on-surface-variant truncate" data-design-text-token="body-sm">SneakerVault • 420 interesados</span>
+              </div>
+            </div>
+
+            <button type="button" class="shrink-0 rounded-full bg-dark-surface-container-high border border-dark-outline-variant px-gutter-md py-gutter-xs font-label text-label-sm text-dark-on-surface inline-flex items-center gap-gutter-xs hover:border-neon-yellow">
+              <span class="material-symbols-outlined text-body-sm text-neon-yellow" aria-hidden="true">notifications_active</span>
+              <span data-design-text-token="label-sm">Recordar</span>
+            </button>
+          </div>
+
+          <!-- Scheduled 2 -->
+          <div class="rounded bg-dark-surface-container border border-dark-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+            <div class="min-w-0 flex items-center gap-gutter-md">
+              <img src="images/image_3.png" alt="Subasta Oro 18k y Diamantes" class="w-14 h-14 rounded-sm object-cover shrink-0 border border-dark-outline-variant">
+              <div class="min-w-0 flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-neon-yellow tabular-nums" data-design-text-token="label-sm">Mañana • 18:30</span>
+                <span class="font-label text-label-md text-dark-on-surface truncate" data-design-text-token="label-md">Oro 18k y Diamantes</span>
+                <span class="font-body text-body-sm text-dark-on-surface-variant truncate" data-design-text-token="body-sm">Sofia Joyas • 280 interesados</span>
+              </div>
+            </div>
+
+            <button type="button" class="shrink-0 rounded-full bg-dark-surface-container-high border border-dark-outline-variant px-gutter-md py-gutter-xs font-label text-label-sm text-dark-on-surface inline-flex items-center gap-gutter-xs hover:border-neon-yellow">
+              <span class="material-symbols-outlined text-body-sm text-neon-yellow" aria-hidden="true">notifications_active</span>
+              <span data-design-text-token="label-sm">Recordar</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Top Verified Sellers -->
+      <section class="flex flex-col gap-gutter-sm" aria-label="Vendedores destacados">
+        <h2 class="font-headline text-label-md text-dark-on-surface" data-design-text-token="label-md">
+          Vendedores destacados
+        </h2>
+
+        <div class="rounded bg-dark-surface-container border border-dark-outline-variant divide-y divide-dark-outline-variant">
+          <div class="p-gutter-md flex items-center justify-between gap-gutter-md">
+            <div class="min-w-0 flex items-center gap-gutter-md">
+              <img src="images/image_4.png" alt="SneakerVault" class="w-10 h-10 rounded-full object-cover shrink-0 border border-neon-yellow">
+              <div class="min-w-0 flex flex-col">
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="font-label text-label-md text-dark-on-surface truncate" data-design-text-token="label-md">SneakerVault</span>
+                  <span class="material-symbols-outlined text-body-sm text-neon-yellow shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+                </div>
+                <span class="font-body text-body-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">4.9 ★ • 1.2k ventas</span>
+              </div>
+            </div>
+            <button type="button" class="shrink-0 rounded-full bg-neon-yellow text-on-neon-yellow px-gutter-md py-gutter-xs font-label text-label-sm font-bold">
+              <span data-design-text-token="label-sm">Seguir</span>
+            </button>
+          </div>
+
+          <div class="p-gutter-md flex items-center justify-between gap-gutter-md">
+            <div class="min-w-0 flex items-center gap-gutter-md">
+              <img src="images/image_5.png" alt="Retro Club" class="w-10 h-10 rounded-full object-cover shrink-0 border border-dark-outline-variant">
+              <div class="min-w-0 flex flex-col">
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="font-label text-label-md text-dark-on-surface truncate" data-design-text-token="label-md">Retro Club</span>
+                  <span class="material-symbols-outlined text-body-sm text-neon-yellow shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+                </div>
+                <span class="font-body text-body-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">4.8 ★ • 890 ventas</span>
+              </div>
+            </div>
+            <button type="button" class="shrink-0 rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface px-gutter-md py-gutter-xs font-label text-label-sm">
+              <span data-design-text-token="label-sm">Seguir</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Fixed 5-Option Bottom Navigation Bar (Identical Shell to HomeWhatnot, Explorar Active) -->
+    <nav aria-label="Navegación principal" class="fixed bottom-0 inset-x-0 z-30 bg-dark-surface border-t border-dark-outline-variant">
+      <div class="max-w-md mx-auto px-gutter-sm py-gutter-sm grid grid-cols-5 items-center">
+        <!-- 1. Inicio -->
+        <a href="../home-whatnot/HomeWhatnot.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-yellow rounded-sm">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Inicio</span>
+        </a>
+
+        <!-- 2. Explorar (Activo en amarillo #FFE414) -->
+        <a href="../explore-whatnot/ExploreWhatnot.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-neon-yellow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-yellow rounded-sm">
+          <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">explore</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Explorar</span>
+        </a>
+
+        <!-- 3. Botón central grande y llamativo (+) para Transmitir -->
+        <div class="flex flex-col items-center justify-center">
+          <a href="../create-stream-whatnot/CreateStreamWhatnot.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Transmitir" class="w-12 h-12 rounded-full bg-neon-yellow text-on-neon-yellow inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:opacity-95 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-yellow focus-visible:ring-offset-2 focus-visible:ring-offset-dark-surface">
+            <span class="material-symbols-outlined text-headline-md font-bold" aria-hidden="true">add</span>
+          </a>
+        </div>
+
+        <!-- 4. Pedidos -->
+        <a href="../orders-whatnot/OrdersWhatnot.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-yellow rounded-sm">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">shopping_bag</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Pedidos</span>
+        </a>
+
+        <!-- 5. Perfil -->
+        <a href="../profile-whatnot/ProfileWhatnot.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-yellow rounded-sm">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">person</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Perfil</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+
+</body></html>
