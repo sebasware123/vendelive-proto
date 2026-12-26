@@ -1,0 +1,247 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VendeLive — Transmisión en vivo (Vendedor)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'neon-yellow': '#FFE414',
+            'on-neon-yellow': '#0B0B0E',
+            'live-magenta': '#FF2D55',
+            'on-live-magenta': '#0B0B0E',
+            'dark-surface': '#0B0B0E',
+            'dark-surface-container': '#16161C',
+            'dark-surface-container-high': '#202029',
+            'dark-on-surface': '#FFFFFF',
+            'dark-on-surface-soft': '#E5E7EB',
+            'dark-on-surface-variant': '#9CA3AF',
+            'dark-outline-variant': '#262630',
+          },
+          borderRadius: {
+            'sm': '8px',
+            'DEFAULT': '14px',
+            'md': '14px',
+            'lg': '18px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '12px',
+            'gutter-lg': '16px',
+            'gutter-xl': '24px',
+            'page-margin': '16px',
+          },
+          fontFamily: {
+            'display': ['"Inter"', 'sans-serif'],
+            'headline': ['"Inter"', 'sans-serif'],
+            'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'label': ['"Inter"', 'sans-serif'],
+          },
+          fontSize: {
+            'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.3px', fontWeight: '700' }],
+            'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+            'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '700' }],
+            'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '700' }],
+            'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+          },
+          transitionDuration: {
+            'state-change': '120ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <main class="relative min-h-[884px] w-full max-w-md mx-auto bg-dark-surface overflow-hidden flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Full-Bleed Seller Camera Feed -->
+    <img src="images/image_1.png" alt="Vista de cámara del vendedor transmitiendo en vivo" class="absolute inset-0 w-full h-full object-cover object-center">
+
+    <!-- Top & Bottom Contrast Scrims -->
+    <div class="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-dark-surface/90 via-dark-surface/50 to-transparent pointer-events-none"></div>
+    <div class="absolute inset-x-0 bottom-0 h-[460px] bg-gradient-to-t from-dark-surface via-dark-surface/95 to-transparent pointer-events-none"></div>
+
+    <!-- Top Seller Broadcast Status Bar -->
+    <header class="relative z-10 px-page-margin pt-gutter-lg flex items-center justify-between gap-gutter-sm">
+      <!-- Live + Elapsed Time + Viewers -->
+      <div class="flex items-center gap-gutter-xs">
+        <span class="inline-flex items-center gap-gutter-xs rounded-full bg-live-magenta text-on-live-magenta px-gutter-sm py-gutter-xs font-label text-label-sm whitespace-nowrap shrink-0" data-design-text-token="label-sm">
+          <span class="w-1.5 h-1.5 rounded-full bg-dark-on-surface shrink-0" aria-hidden="true"></span>
+          EN VIVO
+        </span>
+
+        <span class="inline-flex items-center rounded-full bg-dark-surface/85 backdrop-blur-sm border border-dark-outline-variant px-gutter-sm py-gutter-xs font-label text-label-sm text-dark-on-surface tabular-nums" data-design-text-token="label-sm">
+          12:48
+        </span>
+
+        <span class="inline-flex items-center gap-gutter-xs rounded-full bg-dark-surface/85 backdrop-blur-sm border border-dark-outline-variant px-gutter-sm py-gutter-xs font-label text-label-sm text-dark-on-surface tabular-nums" data-design-text-token="label-sm">
+          <span class="material-symbols-outlined text-body-sm text-neon-yellow" aria-hidden="true">visibility</span>
+          240
+        </span>
+      </div>
+
+      <!-- Camera/Mic Controls + End Stream -->
+      <div class="flex items-center gap-gutter-xs">
+        <button type="button" aria-label="Voltear cámara" class="w-9 h-9 rounded-full bg-dark-surface/85 backdrop-blur-sm border border-dark-outline-variant text-dark-on-surface flex items-center justify-center hover:bg-dark-surface-container-high">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">flip_camera_ios</span>
+        </button>
+
+        <button type="button" aria-label="Silenciar micrófono" class="w-9 h-9 rounded-full bg-dark-surface/85 backdrop-blur-sm border border-dark-outline-variant text-dark-on-surface flex items-center justify-center hover:bg-dark-surface-container-high">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">mic</span>
+        </button>
+
+        <a href="../home-whatnot/HomeWhatnot.html" class="rounded-full bg-dark-surface/85 backdrop-blur-sm border border-live-magenta px-gutter-md py-gutter-xs font-label text-label-sm text-dark-on-surface hover:bg-live-magenta hover:text-on-live-magenta transition-colors duration-state-change">
+          <span data-design-text-token="label-sm">Finalizar</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Bottom Seller Control Dock -->
+    <section class="relative z-10 px-page-margin pb-gutter-xl flex flex-col gap-gutter-md" aria-label="Controles de subasta en vivo">
+
+      <!-- Chat Feed + Host Quick Tools Rail -->
+      <div class="flex items-end justify-between gap-gutter-md">
+        <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs" aria-label="Actividad de compradores">
+          <div class="inline-flex items-center gap-gutter-xs self-start rounded-full bg-dark-surface/80 border border-dark-outline-variant px-gutter-sm py-gutter-xs">
+            <span class="font-label text-label-sm text-dark-on-surface-soft" data-design-text-token="label-sm">@valeria_s</span>
+            <span class="font-body text-body-sm text-dark-on-surface" data-design-text-token="body-sm">¿Incluye caja original?</span>
+          </div>
+
+          <div class="inline-flex items-center gap-gutter-xs self-start rounded-full bg-dark-surface-container/95 border border-neon-yellow/60 px-gutter-sm py-gutter-xs">
+            <span class="material-symbols-outlined text-body-sm text-neon-yellow shrink-0" aria-hidden="true">gavel</span>
+            <span class="font-label text-label-sm text-neon-yellow tabular-nums" data-design-text-token="label-sm">@carlos_mx pujó $45.000</span>
+          </div>
+        </div>
+
+        <!-- Host Quick Tools -->
+        <div class="shrink-0 flex flex-col items-center gap-gutter-sm">
+          <div class="flex flex-col items-center gap-gutter-xs">
+            <a href="../add-lot-whatnot/AddLotWhatnot.html" aria-label="Agregar lote rápido" class="w-10 h-10 rounded-full bg-dark-surface-container/90 border border-dark-outline-variant text-neon-yellow flex items-center justify-center hover:bg-dark-surface-container-high">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">add_box</span>
+            </a>
+            <span class="font-label text-label-sm text-dark-on-surface" data-design-text-token="label-sm">+ Lote</span>
+          </div>
+
+          <div class="flex flex-col items-center gap-gutter-xs">
+            <button type="button" aria-label="Activar luz o flash" class="w-10 h-10 rounded-full bg-dark-surface-container/90 border border-dark-outline-variant text-dark-on-surface flex items-center justify-center hover:bg-dark-surface-container-high">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">flash_on</span>
+            </button>
+            <span class="font-label text-label-sm text-dark-on-surface" data-design-text-token="label-sm">Flash</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Lot Control Card -->
+      <div data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-dark-surface-container/95 backdrop-blur-md border border-neon-yellow/50 p-gutter-md flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span class="font-label text-label-sm text-neon-yellow" data-design-text-token="label-sm">
+            Lote #01 en subasta • 14 pujas
+          </span>
+          <span class="inline-flex items-center gap-gutter-xs rounded-full bg-live-magenta text-on-live-magenta px-gutter-sm py-gutter-xs font-label text-label-sm tabular-nums" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">timer</span>
+            00:14
+          </span>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <img src="images/image_2.png" alt="Nike Dunk Low Off-White" class="w-12 h-12 rounded-sm object-cover shrink-0 border border-dark-outline-variant">
+          <div class="min-w-0 flex-1 flex flex-col">
+            <h1 class="font-headline text-label-lg text-dark-on-surface truncate" data-design-text-token="label-lg">
+              Nike Dunk Low Off-White
+            </h1>
+            <span class="font-body text-body-sm text-dark-on-surface-soft truncate" data-design-text-token="body-sm">
+              Lidera @carlos_mx
+            </span>
+          </div>
+          <span class="shrink-0 font-display text-headline-md text-neon-yellow tabular-nums" data-design-text-token="headline-md">
+            $45.000
+          </span>
+        </div>
+
+        <!-- Host Time & Close Controls -->
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button type="button" class="min-h-10 rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface px-gutter-md py-gutter-sm font-label text-label-md inline-flex items-center justify-center gap-gutter-xs hover:border-neon-yellow transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-label-lg text-neon-yellow" aria-hidden="true">more_time</span>
+            <span data-design-text-token="label-md">+5s tiempo</span>
+          </button>
+
+          <button type="button" class="min-h-10 rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface px-gutter-md py-gutter-sm font-label text-label-md inline-flex items-center justify-center gap-gutter-xs hover:border-live-magenta transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-label-lg text-live-magenta" aria-hidden="true">gavel</span>
+            <span data-design-text-token="label-md">Cerrar lote</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Next Lot in Queue Strip -->
+      <div class="rounded bg-dark-surface-container border border-dark-outline-variant p-gutter-sm flex items-center justify-between gap-gutter-md">
+        <div class="min-w-0 flex items-center gap-gutter-sm">
+          <img src="images/image_3.png" alt="Cámara Polaroid SX-70" class="w-10 h-10 rounded-sm object-cover shrink-0 border border-dark-outline-variant">
+          <div class="min-w-0 flex flex-col">
+            <span class="font-body text-body-sm text-dark-on-surface-variant truncate" data-design-text-token="body-sm">
+              Siguiente: Lote #02
+            </span>
+            <span class="font-label text-label-md text-dark-on-surface truncate" data-design-text-token="label-md">
+              Cámara Polaroid SX-70 • $5.000
+            </span>
+          </div>
+        </div>
+
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="shrink-0 rounded-full bg-neon-yellow text-on-neon-yellow px-gutter-lg py-gutter-sm font-label text-label-sm font-bold hover:opacity-95 transition-opacity duration-state-change">
+          <span data-design-text-token="label-sm">Lanzar</span>
+        </button>
+      </div>
+
+      <!-- Host Chat / Pin Input -->
+      <form class="flex items-center gap-gutter-sm" onsubmit="event.preventDefault();">
+        <input type="text" aria-label="Fijar mensaje o responder en el chat" placeholder="Fijar mensaje o responder..." class="flex-1 min-h-11 rounded-full bg-dark-surface-container border border-dark-outline-variant px-gutter-lg py-gutter-sm font-body text-body-md text-dark-on-surface placeholder:text-dark-on-surface-variant focus:border-neon-yellow focus:ring-2 focus:ring-neon-yellow/25 focus:outline-none">
+        <button type="submit" aria-label="Enviar mensaje" class="w-11 h-11 shrink-0 rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface flex items-center justify-center hover:bg-dark-surface-container-high">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">send</span>
+        </button>
+      </form>
+
+    </section>
+
+  </main>
+<script data-export-links>
+(function(){
+  if(!location.pathname.endsWith("/code.html"))return;
+  var m={"../login-whatnot-immersive/LoginWhatnotImmersive.html":"../vendelive_login/code.html","../login-email-whatnot/LoginEmailWhatnot.html":"../vendelive_acceso_con_correo/code.html","../home-whatnot/HomeWhatnot.html":"../vendelive_inicio/code.html","../explore-whatnot/ExploreWhatnot.html":"../vendelive_explorar/code.html","../notifications-whatnot/NotificationsWhatnot.html":"../vendelive_notificaciones_y_alertas/code.html","../live-room-whatnot/LiveRoomWhatnot.html":"../vendelive_sala_en_vivo/code.html","../room-catalog-whatnot/RoomCatalogWhatnot.html":"../vendelive_catalogo_de_lotes/code.html","../room-buy-now-whatnot/RoomBuyNowWhatnot.html":"../vendelive_compra_directa/code.html","../room-sold-whatnot/RoomSoldWhatnot.html":"../vendelive_lotes_vendidos/code.html","../lot-detail-whatnot/LotDetailWhatnot.html":"../vendelive_detalle_del_producto/code.html","../seller-profile-whatnot/SellerProfileWhatnot.html":"../vendelive_perfil_de_vendedor/code.html","../seller-chat-whatnot/SellerChatWhatnot.html":"../vendelive_chat_con_vendedor/code.html","../win-checkout-whatnot/WinCheckoutWhatnot.html":"../vendelive_confirmacion_y_pago/code.html","../orders-whatnot/OrdersWhatnot.html":"../vendelive_pedidos/code.html","../order-detail-whatnot/OrderDetailWhatnot.html":"../vendelive_detalle_del_pedido/code.html","../profile-whatnot/ProfileWhatnot.html":"../vendelive_perfil/code.html","../payment-addresses-whatnot/PaymentAddressesWhatnot.html":"../vendelive_pagos_y_direcciones/code.html","../saved-streams-whatnot/SavedStreamsWhatnot.html":"../vendelive_salas_guardadas/code.html","../buyer-protection-whatnot/BuyerProtectionWhatnot.html":"../vendelive_proteccion_y_ayuda/code.html","../create-stream-whatnot/CreateStreamWhatnot.html":"../vendelive_crear_sala_en_vivo/code.html","../add-lot-whatnot/AddLotWhatnot.html":"../vendelive_agregar_lote/code.html","../host-live-whatnot/HostLiveWhatnot.html":"../vendelive_transmision_en_vivo_vendedor/code.html","../seller-payouts-whatnot/SellerPayoutsWhatnot.html":"../vendelive_ganancias_y_pagos/code.html","../seller-shipments-whatnot/SellerShipmentsWhatnot.html":"../vendelive_envios_y_etiquetas/code.html"};
+  document.querySelectorAll("a[href]").forEach(function(a){
+    var h=a.getAttribute("href");
+    if(!h)return;
+    var parts=h.split(/([#?].*)/);
+    if(m[parts[0]])a.setAttribute("href",m[parts[0]]+(parts[1]||""));
+  });
+})();
+</script>
+
+
+</body></html>

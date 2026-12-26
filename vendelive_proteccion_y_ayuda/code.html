@@ -1,0 +1,223 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VendeLive — Protección y ayuda</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'neon-yellow': '#FFE414',
+            'on-neon-yellow': '#0B0B0E',
+            'live-magenta': '#FF2D55',
+            'on-live-magenta': '#0B0B0E',
+            'dark-surface': '#0B0B0E',
+            'dark-surface-container': '#16161C',
+            'dark-surface-container-high': '#202029',
+            'dark-on-surface': '#FFFFFF',
+            'dark-on-surface-soft': '#E5E7EB',
+            'dark-on-surface-variant': '#9CA3AF',
+            'dark-outline-variant': '#262630',
+          },
+          borderRadius: {
+            'sm': '8px',
+            'DEFAULT': '14px',
+            'md': '14px',
+            'lg': '18px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '12px',
+            'gutter-lg': '16px',
+            'gutter-xl': '24px',
+            'page-margin': '16px',
+          },
+          fontFamily: {
+            'display': ['"Inter"', 'sans-serif'],
+            'headline': ['"Inter"', 'sans-serif'],
+            'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'label': ['"Inter"', 'sans-serif'],
+          },
+          fontSize: {
+            'headline-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.3px', fontWeight: '700' }],
+            'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+            'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '700' }],
+            'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '700' }],
+            'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+          },
+          transitionDuration: {
+            'state-change': '120ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-dark-surface flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-20 bg-dark-surface/95 backdrop-blur-md border-b border-dark-outline-variant px-page-margin py-gutter-md flex items-center gap-gutter-sm">
+      <a href="../profile-whatnot/ProfileWhatnot.html" aria-label="Volver al perfil" class="w-9 h-9 rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface flex items-center justify-center shrink-0 hover:border-neon-yellow">
+        <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">arrow_back</span>
+      </a>
+      <h1 data-component-id="typography-headline" data-component-type="typography" data-component-variant="headline" data-design-text-token="headline-lg" class="font-display text-headline-lg text-dark-on-surface truncate">
+        Protección y ayuda
+      </h1>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-xl">
+
+      <!-- Guarantee Hero Card -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded bg-dark-surface-container-high border border-neon-yellow/60 p-gutter-lg flex flex-col gap-gutter-sm" aria-label="Garantía VendeLive">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-10 h-10 rounded-full bg-neon-yellow text-on-neon-yellow flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified_user</span>
+          </span>
+          <div class="flex flex-col">
+            <span class="font-label text-label-sm text-neon-yellow" data-design-text-token="label-sm">
+              GARANTÍA VENDELIVE
+            </span>
+            <h2 class="font-headline text-label-lg text-dark-on-surface" data-design-text-token="label-lg">
+              Compra 100% protegida
+            </h2>
+          </div>
+        </div>
+        <p class="font-body text-body-md text-dark-on-surface-soft" data-design-text-token="body-md">
+          Si tu artículo no llega, llega dañado o no coincide con lo mostrado en vivo, te devolvemos el 100% de tu pago.
+        </p>
+      </section>
+
+      <!-- 3 Pillars -->
+      <section class="rounded bg-dark-surface-container border border-dark-outline-variant divide-y divide-dark-outline-variant" aria-label="Pilares de protección">
+        <div class="p-gutter-md flex items-start gap-gutter-md">
+          <span class="material-symbols-outlined text-neon-yellow text-headline-lg shrink-0 mt-0.5" aria-hidden="true">lock</span>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-dark-on-surface" data-design-text-token="label-md">Pago resguardado</span>
+            <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">
+              El dinero se libera al vendedor cuando tu pedido es entregado.
+            </span>
+          </div>
+        </div>
+
+        <div class="p-gutter-md flex items-start gap-gutter-md">
+          <span class="material-symbols-outlined text-neon-yellow text-headline-lg shrink-0 mt-0.5" aria-hidden="true">verified</span>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-dark-on-surface" data-design-text-token="label-md">Verificación en vivo</span>
+            <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">
+              Vendedores validados mostrando el estado real en cámara.
+            </span>
+          </div>
+        </div>
+
+        <div class="p-gutter-md flex items-start gap-gutter-md">
+          <span class="material-symbols-outlined text-neon-yellow text-headline-lg shrink-0 mt-0.5" aria-hidden="true">assignment_return</span>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-dark-on-surface" data-design-text-token="label-md">Reclamo en 48 horas</span>
+            <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">
+              Reporta cualquier problema al recibir tu paquete y te ayudamos el mismo día.
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Help With an Order -->
+      <section class="flex flex-col gap-gutter-sm" aria-label="Ayuda con un pedido">
+        <span class="font-label text-label-sm text-neon-yellow" data-design-text-token="label-sm">
+          ¿PROBLEMA CON UN PEDIDO?
+        </span>
+        <a href="../orders-whatnot/OrdersWhatnot.html" class="rounded bg-dark-surface-container border border-dark-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md hover:border-neon-yellow transition-colors duration-state-change">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <span class="w-10 h-10 rounded-full bg-dark-surface-container-high text-neon-yellow flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">inventory_2</span>
+            </span>
+            <div class="min-w-0 flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-dark-on-surface truncate" data-design-text-token="label-md">
+                Seleccionar un pedido reciente
+              </span>
+              <span class="font-body text-body-sm text-dark-on-surface-variant truncate" data-design-text-token="body-sm">
+                Pedido #VL-8492 y compras anteriores
+              </span>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-dark-on-surface-soft text-headline-lg shrink-0" aria-hidden="true">chevron_right</span>
+        </a>
+      </section>
+
+      <!-- Frequent Questions -->
+      <section class="flex flex-col gap-gutter-sm" aria-label="Preguntas frecuentes">
+        <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">
+          PREGUNTAS FRECUENTES
+        </span>
+
+        <div class="rounded bg-dark-surface-container border border-dark-outline-variant divide-y divide-dark-outline-variant">
+          <button type="button" class="w-full px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-md text-left hover:bg-dark-surface-container-high">
+            <span class="font-label text-label-md text-dark-on-surface" data-design-text-token="label-md">¿Cómo funciona el envío combinado?</span>
+            <span class="material-symbols-outlined text-dark-on-surface-variant text-headline-lg shrink-0" aria-hidden="true">chevron_right</span>
+          </button>
+          <button type="button" class="w-full px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-md text-left hover:bg-dark-surface-container-high">
+            <span class="font-label text-label-md text-dark-on-surface" data-design-text-token="label-md">¿Qué pasa si mi paquete se retrasa?</span>
+            <span class="material-symbols-outlined text-dark-on-surface-variant text-headline-lg shrink-0" aria-hidden="true">chevron_right</span>
+          </button>
+          <button type="button" class="w-full px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-md text-left hover:bg-dark-surface-container-high">
+            <span class="font-label text-label-md text-dark-on-surface" data-design-text-token="label-md">¿Cómo solicito un reembolso?</span>
+            <span class="material-symbols-outlined text-dark-on-surface-variant text-headline-lg shrink-0" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Support CTA -->
+    <footer class="sticky bottom-0 z-20 bg-dark-surface-container border-t border-dark-outline-variant px-page-margin py-gutter-md">
+      <button type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full min-h-12 inline-flex items-center justify-center gap-gutter-sm rounded-full bg-neon-yellow text-on-neon-yellow px-gutter-xl py-gutter-sm font-label text-label-lg transition-opacity duration-state-change hover:opacity-95">
+        <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">support_agent</span>
+        <span data-design-text-token="label-lg">Contactar a soporte 24/7</span>
+      </button>
+    </footer>
+
+  </div>
+<script data-export-links>
+(function(){
+  if(!location.pathname.endsWith("/code.html"))return;
+  var m={"../login-whatnot-immersive/LoginWhatnotImmersive.html":"../vendelive_login/code.html","../login-email-whatnot/LoginEmailWhatnot.html":"../vendelive_acceso_con_correo/code.html","../home-whatnot/HomeWhatnot.html":"../vendelive_inicio/code.html","../explore-whatnot/ExploreWhatnot.html":"../vendelive_explorar/code.html","../notifications-whatnot/NotificationsWhatnot.html":"../vendelive_notificaciones_y_alertas/code.html","../live-room-whatnot/LiveRoomWhatnot.html":"../vendelive_sala_en_vivo/code.html","../room-catalog-whatnot/RoomCatalogWhatnot.html":"../vendelive_catalogo_de_lotes/code.html","../room-buy-now-whatnot/RoomBuyNowWhatnot.html":"../vendelive_compra_directa/code.html","../room-sold-whatnot/RoomSoldWhatnot.html":"../vendelive_lotes_vendidos/code.html","../lot-detail-whatnot/LotDetailWhatnot.html":"../vendelive_detalle_del_producto/code.html","../seller-profile-whatnot/SellerProfileWhatnot.html":"../vendelive_perfil_de_vendedor/code.html","../seller-chat-whatnot/SellerChatWhatnot.html":"../vendelive_chat_con_vendedor/code.html","../win-checkout-whatnot/WinCheckoutWhatnot.html":"../vendelive_confirmacion_y_pago/code.html","../orders-whatnot/OrdersWhatnot.html":"../vendelive_pedidos/code.html","../order-detail-whatnot/OrderDetailWhatnot.html":"../vendelive_detalle_del_pedido/code.html","../profile-whatnot/ProfileWhatnot.html":"../vendelive_perfil/code.html","../payment-addresses-whatnot/PaymentAddressesWhatnot.html":"../vendelive_pagos_y_direcciones/code.html","../saved-streams-whatnot/SavedStreamsWhatnot.html":"../vendelive_salas_guardadas/code.html","../buyer-protection-whatnot/BuyerProtectionWhatnot.html":"../vendelive_proteccion_y_ayuda/code.html","../create-stream-whatnot/CreateStreamWhatnot.html":"../vendelive_crear_sala_en_vivo/code.html","../add-lot-whatnot/AddLotWhatnot.html":"../vendelive_agregar_lote/code.html","../host-live-whatnot/HostLiveWhatnot.html":"../vendelive_transmision_en_vivo_vendedor/code.html","../seller-payouts-whatnot/SellerPayoutsWhatnot.html":"../vendelive_ganancias_y_pagos/code.html","../seller-shipments-whatnot/SellerShipmentsWhatnot.html":"../vendelive_envios_y_etiquetas/code.html"};
+  document.querySelectorAll("a[href]").forEach(function(a){
+    var h=a.getAttribute("href");
+    if(!h)return;
+    var parts=h.split(/([#?].*)/);
+    if(m[parts[0]])a.setAttribute("href",m[parts[0]]+(parts[1]||""));
+  });
+})();
+</script>
+
+
+</body></html>
