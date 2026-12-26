@@ -1,0 +1,242 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VendeLive — Envíos y etiquetas</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'neon-yellow': '#FFE414',
+            'on-neon-yellow': '#0B0B0E',
+            'live-magenta': '#FF2D55',
+            'on-live-magenta': '#0B0B0E',
+            'dark-surface': '#0B0B0E',
+            'dark-surface-container': '#16161C',
+            'dark-surface-container-high': '#202029',
+            'dark-on-surface': '#FFFFFF',
+            'dark-on-surface-soft': '#E5E7EB',
+            'dark-on-surface-variant': '#9CA3AF',
+            'dark-outline-variant': '#262630',
+          },
+          borderRadius: {
+            'sm': '8px',
+            'DEFAULT': '14px',
+            'md': '14px',
+            'lg': '18px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '12px',
+            'gutter-lg': '16px',
+            'gutter-xl': '24px',
+            'page-margin': '16px',
+          },
+          fontFamily: {
+            'display': ['"Inter"', 'sans-serif'],
+            'headline': ['"Inter"', 'sans-serif'],
+            'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'label': ['"Inter"', 'sans-serif'],
+          },
+          fontSize: {
+            'headline-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.3px', fontWeight: '700' }],
+            'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+            'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '700' }],
+            'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '700' }],
+            'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+          },
+          transitionDuration: {
+            'state-change': '120ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-dark-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-20 bg-dark-surface/95 backdrop-blur-md border-b border-dark-outline-variant px-page-margin pt-gutter-lg pb-gutter-md flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <a href="../seller-payouts-whatnot/SellerPayoutsWhatnot.html" aria-label="Volver a ganancias y pagos" class="w-9 h-9 rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface flex items-center justify-center shrink-0 hover:border-neon-yellow">
+            <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">arrow_back</span>
+          </a>
+          <h1 data-component-id="typography-headline" data-component-type="typography" data-component-variant="headline" data-design-text-token="headline-lg" class="font-display text-headline-lg text-dark-on-surface truncate">
+            Envíos y etiquetas
+          </h1>
+          <span class="rounded-full bg-neon-yellow text-on-neon-yellow px-gutter-sm py-gutter-xs font-label text-label-sm tabular-nums" data-design-text-token="label-sm">
+            4
+          </span>
+        </div>
+
+        <a href="../create-stream-whatnot/CreateStreamWhatnot.html" aria-label="Ir a salas" class="w-9 h-9 rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface-soft flex items-center justify-center shrink-0 hover:border-neon-yellow">
+          <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">videocam</span>
+        </a>
+      </div>
+
+      <!-- Status Tabs -->
+      <div class="flex items-center gap-gutter-sm overflow-x-auto no-scrollbar" role="tablist" aria-label="Estado de envíos">
+        <button type="button" role="tab" aria-selected="true" class="shrink-0 rounded-full bg-neon-yellow text-on-neon-yellow px-gutter-lg py-gutter-sm font-label text-label-md">
+          <span data-design-text-token="label-md">Por enviar (4)</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" class="shrink-0 rounded-full bg-dark-surface-container text-dark-on-surface-soft px-gutter-lg py-gutter-sm font-label text-label-md hover:text-dark-on-surface">
+          <span data-design-text-token="label-md">Etiqueta lista (3)</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" class="shrink-0 rounded-full bg-dark-surface-container text-dark-on-surface-soft px-gutter-lg py-gutter-sm font-label text-label-md hover:text-dark-on-surface">
+          <span data-design-text-token="label-md">Enviados (12)</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-xl">
+
+      <!-- Batch Label Generation Card -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded bg-dark-surface-container-high border border-neon-yellow/60 p-gutter-lg flex flex-col gap-gutter-md" aria-label="Generar etiquetas en lote">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs min-w-0">
+            <span class="font-label text-label-sm text-neon-yellow" data-design-text-token="label-sm">
+              DROP SNEAKERS • HOY
+            </span>
+            <span class="font-label text-label-lg text-dark-on-surface truncate" data-design-text-token="label-lg">
+              4 paquetes listos para guía
+            </span>
+          </div>
+          <span class="w-10 h-10 rounded-full bg-dark-surface border border-dark-outline-variant text-neon-yellow flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">qr_code_2</span>
+          </span>
+        </div>
+
+        <button type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full min-h-12 inline-flex items-center justify-center gap-gutter-sm rounded-full bg-neon-yellow text-on-neon-yellow px-gutter-xl py-gutter-sm font-label text-label-lg transition-opacity duration-state-change hover:opacity-95">
+          <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">print</span>
+          <span data-design-text-token="label-lg">Generar 4 etiquetas PDF</span>
+        </button>
+      </section>
+
+      <!-- Packages List -->
+      <section class="flex flex-col gap-gutter-sm" aria-label="Paquetes pendientes de guía">
+        <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">
+          PAQUETES POR DESPACHAR
+        </span>
+
+        <div class="rounded bg-dark-surface-container border border-dark-outline-variant divide-y divide-dark-outline-variant">
+          <!-- Package 1 (Combined) -->
+          <div class="p-gutter-md flex items-center gap-gutter-md">
+            <img src="images/image_1.png" alt="Paquete de Camila Mendoza" class="w-14 h-14 rounded-sm object-cover shrink-0 border border-dark-outline-variant">
+            <div class="min-w-0 flex-1 flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="font-label text-label-md text-dark-on-surface truncate" data-design-text-token="label-md">
+                  Camila Mendoza
+                </span>
+                <span class="rounded-full bg-dark-surface-container-high border border-dark-outline-variant px-2 py-0.5 font-label text-label-sm text-neon-yellow shrink-0" data-design-text-token="label-sm">
+                  2 lotes
+                </span>
+              </div>
+              <span class="font-body text-body-sm text-dark-on-surface-soft truncate" data-design-text-token="body-sm">
+                Lote #08 + Bolso piel • 1.2 kg
+              </span>
+              <span class="font-body text-body-sm text-dark-on-surface-variant truncate" data-design-text-token="body-sm">
+                CDMX • Estafeta Express
+              </span>
+            </div>
+            <button type="button" class="shrink-0 rounded-full bg-dark-surface-container-high border border-neon-yellow text-neon-yellow px-gutter-md py-gutter-xs font-label text-label-sm hover:bg-neon-yellow hover:text-on-neon-yellow transition-colors duration-state-change" data-design-text-token="label-sm">
+              Crear guía
+            </button>
+          </div>
+
+          <!-- Package 2 -->
+          <div class="p-gutter-md flex items-center gap-gutter-md">
+            <img src="images/image_2.png" alt="Paquete de Mateo Ruiz" class="w-14 h-14 rounded-sm object-cover shrink-0 border border-dark-outline-variant">
+            <div class="min-w-0 flex-1 flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-dark-on-surface truncate" data-design-text-token="label-md">
+                Mateo Ruiz (@mateo_kicks)
+              </span>
+              <span class="font-body text-body-sm text-dark-on-surface-soft truncate" data-design-text-token="body-sm">
+                Lote #07 • Jordan 1 Retro High
+              </span>
+              <span class="font-body text-body-sm text-dark-on-surface-variant truncate" data-design-text-token="body-sm">
+                Monterrey • 0.9 kg
+              </span>
+            </div>
+            <button type="button" class="shrink-0 rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface px-gutter-md py-gutter-xs font-label text-label-sm hover:border-neon-yellow" data-design-text-token="label-sm">
+              Crear guía
+            </button>
+          </div>
+
+          <!-- Package 3 -->
+          <div class="p-gutter-md flex items-center gap-gutter-md">
+            <img src="images/image_3.png" alt="Paquete de Valeria Soto" class="w-14 h-14 rounded-sm object-cover shrink-0 border border-dark-outline-variant">
+            <div class="min-w-0 flex-1 flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-dark-on-surface truncate" data-design-text-token="label-md">
+                Valeria Soto (@valen_st)
+              </span>
+              <span class="font-body text-body-sm text-dark-on-surface-soft truncate" data-design-text-token="body-sm">
+                Lote #06 • Casio G-Shock CasiOak
+              </span>
+              <span class="font-body text-body-sm text-dark-on-surface-variant truncate" data-design-text-token="body-sm">
+                Guadalajara • 0.4 kg
+              </span>
+            </div>
+            <button type="button" class="shrink-0 rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface px-gutter-md py-gutter-xs font-label text-label-sm hover:border-neon-yellow" data-design-text-token="label-sm">
+              Crear guía
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pickup Schedule Info -->
+      <div class="rounded-sm bg-dark-surface-container border border-dark-outline-variant px-gutter-md py-gutter-sm flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-neon-yellow text-headline-lg shrink-0" aria-hidden="true">local_shipping</span>
+        <span class="font-body text-body-sm text-dark-on-surface-soft" data-design-text-token="body-sm">
+          Recolección programada mañana 10:00 – 13:00 h o entrega directa en sucursal.
+        </span>
+      </div>
+
+    </main>
+
+  </div>
+<script data-export-links>
+(function(){
+  if(!location.pathname.endsWith("/code.html"))return;
+  var m={"../login-whatnot-immersive/LoginWhatnotImmersive.html":"../vendelive_login/code.html","../login-email-whatnot/LoginEmailWhatnot.html":"../vendelive_acceso_con_correo/code.html","../home-whatnot/HomeWhatnot.html":"../vendelive_inicio/code.html","../explore-whatnot/ExploreWhatnot.html":"../vendelive_explorar/code.html","../notifications-whatnot/NotificationsWhatnot.html":"../vendelive_notificaciones_y_alertas/code.html","../live-room-whatnot/LiveRoomWhatnot.html":"../vendelive_sala_en_vivo/code.html","../room-catalog-whatnot/RoomCatalogWhatnot.html":"../vendelive_catalogo_de_lotes/code.html","../room-buy-now-whatnot/RoomBuyNowWhatnot.html":"../vendelive_compra_directa/code.html","../room-sold-whatnot/RoomSoldWhatnot.html":"../vendelive_lotes_vendidos/code.html","../lot-detail-whatnot/LotDetailWhatnot.html":"../vendelive_detalle_del_producto/code.html","../seller-profile-whatnot/SellerProfileWhatnot.html":"../vendelive_perfil_de_vendedor/code.html","../seller-chat-whatnot/SellerChatWhatnot.html":"../vendelive_chat_con_vendedor/code.html","../win-checkout-whatnot/WinCheckoutWhatnot.html":"../vendelive_confirmacion_y_pago/code.html","../orders-whatnot/OrdersWhatnot.html":"../vendelive_pedidos/code.html","../order-detail-whatnot/OrderDetailWhatnot.html":"../vendelive_detalle_del_pedido/code.html","../profile-whatnot/ProfileWhatnot.html":"../vendelive_perfil/code.html","../payment-addresses-whatnot/PaymentAddressesWhatnot.html":"../vendelive_pagos_y_direcciones/code.html","../saved-streams-whatnot/SavedStreamsWhatnot.html":"../vendelive_salas_guardadas/code.html","../buyer-protection-whatnot/BuyerProtectionWhatnot.html":"../vendelive_proteccion_y_ayuda/code.html","../create-stream-whatnot/CreateStreamWhatnot.html":"../vendelive_crear_sala_en_vivo/code.html","../add-lot-whatnot/AddLotWhatnot.html":"../vendelive_agregar_lote/code.html","../host-live-whatnot/HostLiveWhatnot.html":"../vendelive_transmision_en_vivo_vendedor/code.html","../seller-payouts-whatnot/SellerPayoutsWhatnot.html":"../vendelive_ganancias_y_pagos/code.html","../seller-shipments-whatnot/SellerShipmentsWhatnot.html":"../vendelive_envios_y_etiquetas/code.html"};
+  document.querySelectorAll("a[href]").forEach(function(a){
+    var h=a.getAttribute("href");
+    if(!h)return;
+    var parts=h.split(/([#?].*)/);
+    if(m[parts[0]])a.setAttribute("href",m[parts[0]]+(parts[1]||""));
+  });
+})();
+</script>
+
+
+</body></html>

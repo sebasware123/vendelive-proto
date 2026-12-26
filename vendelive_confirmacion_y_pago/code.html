@@ -1,0 +1,234 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VendeLive — Confirmación y pago</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'neon-yellow': '#FFE414',
+            'on-neon-yellow': '#0B0B0E',
+            'live-magenta': '#FF2D55',
+            'on-live-magenta': '#0B0B0E',
+            'dark-surface': '#0B0B0E',
+            'dark-surface-container': '#16161C',
+            'dark-surface-container-high': '#202029',
+            'dark-on-surface': '#FFFFFF',
+            'dark-on-surface-soft': '#D1D5DB',
+            'dark-on-surface-variant': '#9CA3AF',
+            'dark-outline-variant': '#262630',
+          },
+          borderRadius: {
+            'sm': '8px',
+            'DEFAULT': '14px',
+            'md': '14px',
+            'lg': '18px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '12px',
+            'gutter-lg': '16px',
+            'gutter-xl': '24px',
+            'section': '32px',
+            'page-margin': '24px',
+          },
+          fontFamily: {
+            'display': ['"Inter"', 'sans-serif'],
+            'headline': ['"Inter"', 'sans-serif'],
+            'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'label': ['"Inter"', 'sans-serif'],
+          },
+          fontSize: {
+            'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.6px', fontWeight: '800' }],
+            'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+            'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+            'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+            'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+            'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '700' }],
+          },
+          transitionDuration: {
+            'state-change': '120ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <main class="relative min-h-[884px] w-full max-w-md mx-auto bg-dark-surface overflow-hidden flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Dimmed Live Room Backdrop -->
+    <img src="images/image_1.png" alt="Transmisión en vivo de SneakerVault" class="absolute inset-0 w-full h-full object-cover object-center">
+    <div class="absolute inset-0 bg-dark-surface/75 backdrop-blur-sm pointer-events-none"></div>
+
+    <!-- Subtle Top Live Room Header Behind Sheet -->
+    <header class="relative z-10 px-gutter-lg pt-gutter-lg flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm rounded-full bg-dark-surface/80 border border-dark-outline-variant p-gutter-xs pr-gutter-md">
+        <img src="images/image_2.png" alt="Avatar de SneakerVault" class="w-7 h-7 rounded-full object-cover shrink-0">
+        <span class="font-label text-label-sm text-dark-on-surface" data-design-text-token="label-sm">SneakerVault</span>
+      </div>
+
+      <span class="inline-flex items-center gap-gutter-xs rounded-full bg-live-magenta text-on-live-magenta px-gutter-sm py-gutter-xs font-label text-label-sm" data-design-text-token="label-sm">
+        <span class="w-1.5 h-1.5 rounded-full bg-dark-on-surface shrink-0" aria-hidden="true"></span>
+        EN VIVO
+      </span>
+    </header>
+
+    <!-- Bottom Win Confirmation & Quick Checkout Sheet -->
+    <section class="relative z-10 w-full rounded-t-lg bg-dark-surface-container border-t border-dark-outline-variant px-page-margin pt-gutter-md pb-gutter-xl flex flex-col gap-gutter-lg" aria-label="Confirmación de subasta ganada y pago rápido">
+      <!-- Drag Handle -->
+      <div class="w-10 h-1 rounded-full bg-dark-outline-variant mx-auto" aria-hidden="true"></div>
+
+      <!-- Celebration Header -->
+      <div class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span class="inline-flex items-center gap-gutter-xs rounded-full bg-neon-yellow/15 border border-neon-yellow/40 px-gutter-md py-gutter-xs font-label text-label-sm text-neon-yellow" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">emoji_events</span>
+            SUBASTA GANADA
+          </span>
+
+          <a href="../live-room-whatnot/LiveRoomWhatnot.html" aria-label="Minimizar hoja de pago" class="w-8 h-8 rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface-soft flex items-center justify-center transition-colors duration-state-change ease-state-change hover:text-dark-on-surface">
+            <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">close</span>
+          </a>
+        </div>
+
+        <h1 data-component-id="typography-headline" data-component-type="typography" data-component-variant="headline" data-design-text-token="headline-lg" class="font-display text-headline-lg text-dark-on-surface text-balance">
+          ¡Es tuyo! Confirma tu pago
+        </h1>
+
+        <p class="font-body text-body-sm text-dark-on-surface-soft text-pretty" data-design-text-token="body-sm">
+          Reserva garantizada por <span class="font-label text-label-sm text-neon-yellow tabular-nums" data-design-text-token="label-sm">04:52</span> antes de liberar el lote.
+        </p>
+      </div>
+
+      <!-- Won Lot Summary Card -->
+      <div data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full rounded bg-dark-surface-container-high border border-dark-outline-variant p-gutter-md flex items-center gap-gutter-md">
+        <img src="images/image_3.png" alt="Nike Dunk Low Off-White ganado en subasta" class="w-16 h-16 rounded-sm object-cover shrink-0 bg-dark-surface border border-dark-outline-variant">
+
+        <div class="min-w-0 flex-1 flex flex-col gap-gutter-xs">
+          <span class="font-body text-body-sm text-dark-on-surface-variant truncate" data-design-text-token="body-sm">
+            Lote #08 • SneakerVault
+          </span>
+          <p class="font-headline text-label-lg text-dark-on-surface truncate" data-design-text-token="label-lg">
+            Nike Dunk Low Off-White
+          </p>
+          <span class="font-body text-body-sm text-dark-on-surface-soft truncate" data-design-text-token="body-sm">
+            Talla 27.5 MX • Nuevo en caja
+          </span>
+        </div>
+
+        <span class="shrink-0 font-display text-label-lg text-neon-yellow tabular-nums" data-design-text-token="label-lg">
+          $46.000
+        </span>
+      </div>
+
+      <!-- Shipping & Payment Quick Rows -->
+      <div class="rounded bg-dark-surface border border-dark-outline-variant divide-y divide-dark-outline-variant">
+        <!-- Address Row -->
+        <div class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="min-w-0 flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-headline-lg text-dark-on-surface-soft shrink-0" aria-hidden="true">local_shipping</span>
+            <div class="min-w-0 flex flex-col">
+              <span class="font-label text-label-md text-dark-on-surface truncate" data-design-text-token="label-md">Av. Reforma 245, Depto 4B</span>
+              <span class="font-body text-body-sm text-dark-on-surface-variant truncate" data-design-text-token="body-sm">CDMX • Envío asegurado 2-3 días</span>
+            </div>
+          </div>
+          <button type="button" class="shrink-0 font-label text-label-sm text-neon-yellow hover:underline" data-design-text-token="label-sm">
+            Cambiar
+          </button>
+        </div>
+
+        <!-- Payment Row -->
+        <div class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="min-w-0 flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-headline-lg text-dark-on-surface-soft shrink-0" aria-hidden="true">credit_card</span>
+            <div class="min-w-0 flex flex-col">
+              <span class="font-label text-label-md text-dark-on-surface truncate" data-design-text-token="label-md">Visa •••• 4821</span>
+              <span class="font-body text-body-sm text-dark-on-surface-variant truncate" data-design-text-token="body-sm">Pago rápido en 1 toque</span>
+            </div>
+          </div>
+          <button type="button" class="shrink-0 font-label text-label-sm text-neon-yellow hover:underline" data-design-text-token="label-sm">
+            Cambiar
+          </button>
+        </div>
+      </div>
+
+      <!-- Compact Total Breakdown -->
+      <div class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between font-body text-body-sm text-dark-on-surface-variant">
+          <span data-design-text-token="body-sm">Puja ganadora</span>
+          <span class="tabular-nums text-dark-on-surface-soft" data-design-text-token="body-sm">$46.000</span>
+        </div>
+        <div class="flex items-center justify-between font-body text-body-sm text-dark-on-surface-variant">
+          <span data-design-text-token="body-sm">Envío asegurado y protección</span>
+          <span class="tabular-nums text-dark-on-surface-soft" data-design-text-token="body-sm">$180</span>
+        </div>
+        <div class="h-px bg-dark-outline-variant my-gutter-xs" aria-hidden="true"></div>
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">Total a pagar</span>
+          <span class="font-display text-headline-lg text-neon-yellow tabular-nums" data-design-text-token="headline-lg">$46.180</span>
+        </div>
+      </div>
+
+      <!-- Primary 1-Tap Pay CTA & Secondary Action -->
+      <div class="flex flex-col gap-gutter-md">
+        <a href="../orders-whatnot/OrdersWhatnot.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full min-h-[52px] inline-flex items-center justify-center gap-gutter-sm rounded-full bg-neon-yellow text-on-neon-yellow px-gutter-xl py-gutter-md font-label text-label-lg font-bold transition-opacity duration-state-change ease-state-change hover:opacity-95 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-yellow focus-visible:ring-offset-2 focus-visible:ring-offset-dark-surface-container tabular-nums">
+          <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">lock</span>
+          <span data-design-text-token="label-lg">Pagar $46.180 ahora</span>
+        </a>
+
+        <div class="flex flex-col items-center gap-gutter-xs">
+          <a href="../live-room-whatnot/LiveRoomWhatnot.html" class="font-label text-label-md text-dark-on-surface-soft hover:text-dark-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">
+            Seguir viendo la sala
+          </a>
+          <p class="font-body text-body-sm text-dark-on-surface-variant text-center" data-design-text-token="body-sm">
+            Garantía de autenticidad y envío protegido VendeLive
+          </p>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+<script data-export-links>
+(function(){
+  if(!location.pathname.endsWith("/code.html"))return;
+  var m={"../login-whatnot-immersive/LoginWhatnotImmersive.html":"../vendelive_login/code.html","../login-email-whatnot/LoginEmailWhatnot.html":"../vendelive_acceso_con_correo/code.html","../home-whatnot/HomeWhatnot.html":"../vendelive_inicio/code.html","../explore-whatnot/ExploreWhatnot.html":"../vendelive_explorar/code.html","../notifications-whatnot/NotificationsWhatnot.html":"../vendelive_notificaciones_y_alertas/code.html","../live-room-whatnot/LiveRoomWhatnot.html":"../vendelive_sala_en_vivo/code.html","../room-catalog-whatnot/RoomCatalogWhatnot.html":"../vendelive_catalogo_de_lotes/code.html","../room-buy-now-whatnot/RoomBuyNowWhatnot.html":"../vendelive_compra_directa/code.html","../room-sold-whatnot/RoomSoldWhatnot.html":"../vendelive_lotes_vendidos/code.html","../lot-detail-whatnot/LotDetailWhatnot.html":"../vendelive_detalle_del_producto/code.html","../seller-profile-whatnot/SellerProfileWhatnot.html":"../vendelive_perfil_de_vendedor/code.html","../seller-chat-whatnot/SellerChatWhatnot.html":"../vendelive_chat_con_vendedor/code.html","../win-checkout-whatnot/WinCheckoutWhatnot.html":"../vendelive_confirmacion_y_pago/code.html","../orders-whatnot/OrdersWhatnot.html":"../vendelive_pedidos/code.html","../order-detail-whatnot/OrderDetailWhatnot.html":"../vendelive_detalle_del_pedido/code.html","../profile-whatnot/ProfileWhatnot.html":"../vendelive_perfil/code.html","../payment-addresses-whatnot/PaymentAddressesWhatnot.html":"../vendelive_pagos_y_direcciones/code.html","../saved-streams-whatnot/SavedStreamsWhatnot.html":"../vendelive_salas_guardadas/code.html","../buyer-protection-whatnot/BuyerProtectionWhatnot.html":"../vendelive_proteccion_y_ayuda/code.html","../create-stream-whatnot/CreateStreamWhatnot.html":"../vendelive_crear_sala_en_vivo/code.html","../add-lot-whatnot/AddLotWhatnot.html":"../vendelive_agregar_lote/code.html","../host-live-whatnot/HostLiveWhatnot.html":"../vendelive_transmision_en_vivo_vendedor/code.html","../seller-payouts-whatnot/SellerPayoutsWhatnot.html":"../vendelive_ganancias_y_pagos/code.html","../seller-shipments-whatnot/SellerShipmentsWhatnot.html":"../vendelive_envios_y_etiquetas/code.html"};
+  document.querySelectorAll("a[href]").forEach(function(a){
+    var h=a.getAttribute("href");
+    if(!h)return;
+    var parts=h.split(/([#?].*)/);
+    if(m[parts[0]])a.setAttribute("href",m[parts[0]]+(parts[1]||""));
+  });
+})();
+</script>
+
+
+</body></html>
